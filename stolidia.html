@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Βασίλειο της Αλεξίας🦄 – Στολίδια από ζύμη</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;800&display=swap');
+:root{--pink:#ff6eb4;--dpink:#e91e8c;--violet:#9b59b6;--dviolet:#6c3483;--gold:#ffd700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;font-weight:700;color:#334155;background:linear-gradient(160deg,#2d0050 0%,#6c1a8a 40%,#c0185e 80%,#ff6eb4 100%);background-attachment:fixed;min-height:100vh;padding:0 0 40px;overflow-x:hidden;position:relative;touch-action:manipulation}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+a{text-decoration:none}
+
+/* Floating decorations */
+.deco{position:fixed;pointer-events:none;z-index:0;font-size:2rem;animation:fd 8s ease-in-out infinite;opacity:.45}
+.deco:nth-child(1){top:5%;left:2%;font-size:2.4rem}.deco:nth-child(2){top:12%;right:3%;font-size:1.8rem;animation-delay:1.2s}
+.deco:nth-child(3){top:32%;left:1%;animation-delay:2s}.deco:nth-child(4){top:48%;right:2%;font-size:2.6rem;animation-delay:.6s}
+.deco:nth-child(5){top:65%;left:3%;font-size:1.6rem;animation-delay:3s}.deco:nth-child(6){top:78%;right:4%;animation-delay:1.8s}
+.deco:nth-child(7){top:88%;left:2%;font-size:2.2rem;animation-delay:2.5s}.deco:nth-child(8){top:22%;left:46%;font-size:1.5rem;animation-delay:4s}
+@keyframes fd{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-18px) rotate(5deg)}}
+
+/* Header */
+.header{position:relative;z-index:2;text-align:center;padding:24px 20px 6px}
+.unicorn-banner{font-size:3rem;margin-bottom:4px}
+h1.site{font-family:'Fredoka One',cursive;font-weight:400;font-size:clamp(1.6rem,5vw,2.8rem);background:linear-gradient(90deg,#fff 20%,#ffd6f0 50%,#ffe066 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 8px rgba(255,110,180,.5));line-height:1.15}
+.tagline{color:#ffd6f0;font-size:.95rem;margin-top:5px}
+.rainbow-bar{height:6px;border-radius:10px;background:linear-gradient(90deg,#ff6b6b,#ff9f43,#ffd700,#6bcb77,#4ecdc4,#6b8cff,#c77dff);max-width:500px;margin:10px auto 0}
+.topbtns{position:relative;z-index:2;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.glass{display:inline-block;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);border-radius:30px;color:#fff;font-family:'Fredoka One',cursive;font-size:.9rem;padding:6px 18px;backdrop-filter:blur(4px)}
+
+/* Story */
+main{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:18px 14px 0}
+.story{background:rgba(255,255,255,.96);border-radius:28px;padding:26px 26px 30px;box-shadow:0 10px 40px rgba(0,0,0,.2);border:3px solid var(--violet);text-align:center}
+
+/* Picture holder: replace the image file name below */
+.pic{width:min(260px,70%);aspect-ratio:1/1;margin:0 auto 16px;border-radius:50%;border:5px solid var(--pink);box-shadow:0 6px 24px rgba(255,110,180,.45);overflow:hidden;background:#fdf0ff;display:flex;align-items:center;justify-content:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .fallback{font-size:5rem}
+
+.story h2{font-family:'Fredoka One',cursive;font-weight:400;font-size:clamp(2rem,7vw,3.2rem);line-height:1.15;color:var(--dviolet);margin-bottom:14px}
+
+/* Audio button */
+.listen{margin:4px auto 18px}
+.say{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#ffe066,#ffb347);color:#7a4a00;border-radius:40px;padding:14px 32px;font-size:1.25rem;font-family:'Fredoka One',cursive;box-shadow:0 4px 16px rgba(255,180,0,.4);transition:transform .15s}
+.say:hover{transform:scale(1.05)}
+.say .ic{font-size:1.6rem;line-height:1}
+.say.playing{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;box-shadow:0 4px 18px rgba(255,110,180,.5)}
+.barw{height:15px;background:#f0e8ff;border-radius:20px;overflow:hidden;margin:16px auto 4px;max-width:420px;cursor:pointer}
+.barw i{display:block;height:100%;width:0;border-radius:20px;background:linear-gradient(90deg,var(--pink),var(--violet));transition:width .25s linear}
+.time{font-size:.85rem;color:#aaa}
+.fb{min-height:22px;font-size:1rem;font-weight:800;color:#e11d48}
+
+.divider{height:4px;border-radius:10px;background:linear-gradient(90deg,#ff6b6b,#ff9f43,#ffd700,#6bcb77,#4ecdc4,#6b8cff,#c77dff);opacity:.6;margin:6px auto 22px;max-width:260px}
+
+/* Story text: big letters for reading on a tablet */
+.text{text-align:left;font-size:clamp(1.25rem,3.6vw,1.7rem);line-height:1.8;font-weight:700;color:#3b3552}
+.text p{margin-bottom:1.1em}
+.text p:last-child{margin-bottom:0}
+
+.endmark{text-align:center;font-size:2rem;margin-top:20px}
+
+@media(max-width:500px){.story{padding:20px 16px 24px}.say{padding:12px 24px;font-size:1.1rem}}
+.text h3,.text h4{font-family:'Fredoka One',cursive;font-weight:400;color:var(--dviolet);line-height:1.25;margin:1.4em 0 .6em}
+.text h4{font-size:1.1em;color:var(--dpink)}
+.text ul,.text ol{padding-left:1.3em;margin-bottom:1.1em}.text li{margin-bottom:.6em}.text li p{margin:0}
+.text table{width:100%;border-collapse:collapse;font-size:.75em;margin-bottom:1.1em;background:#fdf0ff}
+.text th,.text td{border:2px solid #e5d4f5;padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.note{background:#fff4c2;border-radius:16px;padding:10px 14px;font-size:.85em}
+.shot{margin:20px 0;text-align:center}.shot img{width:100%;border-radius:20px;border:4px solid var(--pink);display:block}
+.shot .ph{display:none}.shot.empty .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border:4px dashed var(--pink);border-radius:20px;background:#fdf0ff;font-size:.8em;overflow-wrap:anywhere;padding:8px}
+.shot figcaption{font-size:.7em;color:#6c3483;margin-top:6px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.gallery .shot{margin:0}
+</style>
+</head>
+<body>
+<div class="deco">🦄</div><div class="deco">🌈</div><div class="deco">⭐</div><div class="deco">🦄</div><div class="deco">🌈</div><div class="deco">✨</div><div class="deco">💜</div><div class="deco">🌸</div>
+
+<div class="header"><div class="unicorn-banner">🦄🌈🦄</div><h1 class="site">Βασίλειο της Αλεξίας</h1><p class="tagline">✨ Ώρα για χριστουγεννιάτικα στολίδια! ✨</p><div class="rainbow-bar"></div></div>
+<div class="topbtns"><a href="index.html" class="glass" aria-label="Πίσω στην αρχική" title="Αρχική">🏰</a></div>
+
+<main>
+<article class="story">
+
+  <!-- 1. PICTURE: change stolidia-main.jpg to your image file -->
+  <div class="pic">
+    <img src="stolidia-main.jpg" alt="Χριστουγεννιάτικα στολίδια" onerror="this.outerHTML='<span class=&quot;fallback&quot;>🎄</span>'">
+  </div>
+
+  <!-- 2. STORY TITLE -->
+  <h2>Ζύμη για Στολίδια</h2>
+
+  <!-- 3. AUDIO: change stolidia.mp3 to your audio file -->
+  <div class="listen">
+    <button class="say" id="playBtn" onclick="toggleAudio()" aria-label="Άκουσε τον οδηγό">
+      <span class="ic" id="playIcon">▶️</span><span id="playLabel">Άκουσε τον οδηγό</span>
+    </button>
+    <div class="barw" id="bar" onclick="seek(event)"><i id="barFill"></i></div>
+    <div class="time" id="time">0:00 / 0:00</div>
+    <div class="fb" id="fb"></div>
+    <audio id="audio" src="stolidia.mp3" preload="metadata"></audio>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- 4. STORY TEXT -->
+  <div class="text">
+<p>Ένας πλήρης, αναλυτικός οδηγός για να φτιάξετε πανέμορφα χειροποίητα στολίδια σαν πορσελάνη, βασισμένος στις τεχνικές, τις πρακτικές συμβουλές και τις απαντήσεις στις πιο συχνές απορίες από το βίντεο της Λαμπρούκας («Ζύμη για στολίδια, απαντώ στις ερωτήσεις και τις απορίες που έχετε»).</p>
+<h3>1. Εισαγωγή</h3>
+<p>Η ζύμη από μαγειρική σόδα και κορν φλάουρ (συχνά γνωστή και ως λευκός πηλός ή κρύα πορσελάνη) αποτελεί την ιδανική επιλογή για τις γιορτινές δημιουργίες σας. Σε αντίθεση με το κλασικό αλατοζύμαρο, αυτή η συνταγή εξασφαλίζει ένα κάτασπρο, φωτεινό αποτέλεσμα με λεία, πορσελάνινη υφή που δεν κιτρινίζει ποτέ με το πέρασμα των χρόνων.</p>
+<p>Είτε θέλετε να αποτυπώσετε το ποδαράκι του μωρού σας, είτε να δημιουργήσετε κομψά μινιμαλιστικά στολίδια για το χριστουγεννιάτικο δέντρο, είτε να πειραματιστείτε με τεχνικές όπως το decoupage, παρακάτω θα βρείτε αναλυτικά κάθε μυστικό: από την ακριβή προετοιμασία στην κατσαρόλα και το έξυπνο κόλπο για ομοιόμορφο άνοιγμα, μέχρι το σωστό στέγνωμα ώστε τα στολίδια σας να παραμείνουν άθικτα, ανθεκτικά και χωρίς ρωγμές.</p>
+<h3>2. Υλικά &amp; Αναλογίες</h3>
+<p>Για να πετύχει η αναλογία και να έχει η ζύμη την ιδανική σύσταση, χρησιμοποιήστε <strong>το ίδιο ακριβώς φλιτζάνι ή δοχείο</strong> για να μετρήσετε και τα τρία υλικά:</p>
+<table>
+
+<thead>
+<tr class="header">
+<th>Υλικό</th>
+<th>Δοσολογία</th>
+<th>Ρόλος στη Ζύμη</th>
+</tr>
+<tr class="odd">
+<th><strong>Μαγειρική Σόδα</strong></th>
+<th>1 φλιτζάνι</th>
+<th>Χαρίζει το κάτασπρο σώμα και τη συμπαγή δομή</th>
+</tr>
+<tr class="header">
+<th><strong>Corn Flour (Κορν Φλάουρ)</strong></th>
+<th>1/2 φλιτζάνι</th>
+<th>Δημιουργεί τη βελούδινη, λεία και πορσελάνινη υφή</th>
+</tr>
+<tr class="odd">
+<th><strong>Νερό</strong></th>
+<th>3/4 φλιτζανιού</th>
+<th>Ενυδατώνει και ενεργοποιεί τα άμυλα</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<p><em>Κρίσιμος κανόνας για την κατσαρόλα</em>: Δεν προσθέτουμε <strong>τίποτα απολύτως άλλο</strong> μέσα στην κατσαρόλα κατά το βράσιμο. Αποφύγετε αυστηρά τη βανίλια σε σκόνη ή μπαχαρικά, καθώς με τη θερμότητα θα καούν, θα καραμελώσουν και το ζυμάρι θα χάσει το πάλλευκο χρώμα του και θα γίνει καφέ.</p>
+<figure class="shot"><img src="ylika.jpg" alt="Τα υλικά μας" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="ph">📷 ylika.jpg</span><figcaption>Τα υλικά μας</figcaption></figure>
+<h3>3. Διαδικασία Παρασκευής &amp; Μαγείρεμα</h3>
+<p class="note">🧑‍🍳 Η κουζίνα είναι δουλειά για μεγάλους: ζήτα βοήθεια!</p>
+<ol type="1">
+<li><blockquote>
+<p><strong>Ανάδευση εν ψυχρώ</strong>: Ρίχνουμε τη μαγειρική σόδα, το κορν φλάουρ και το νερό σε ένα αντικολλητικό κατσαρολάκι. Ανακατεύουμε πολύ καλά με σύρμα όσο το μείγμα είναι κρύο, μέχρι να διαλυθεί πλήρως το άμυλο και να μην υπάρχουν σβόλοι.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Ρύθμιση έντασης</strong>: Τοποθετούμε το κατσαρολάκι στο μάτι της κουζίνας σε μέτρια προς δυνατή φωτιά. Σε κλασική ηλεκτρική κουζίνα με κλίμακα από το 1 έως το 9, ρυθμίζουμε <strong>στο 7</strong>.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Συνεχές ανακάτεμα</strong>: Από τη στιγμή που ανάβουμε το μάτι, ανακατεύουμε αδιάκοπα με μια σπάτουλα σιλικόνης ή ξύλινη κουτάλα, ξύνοντας προσεκτικά τον πάτο και τα πλαϊνά τοιχώματα.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Η σωστή υφή</strong>: Σε περίπου 10 λεπτά συνολικά από το άναμμα της εστίας, το μείγμα θα αρχίσει να κοχλάζει, να πήζει γρήγορα και να ξεκολλάει εντελώς από τα τοιχώματα, σχηματίζοντας μια συμπαγή μάζα με υφή σαν <strong>πουρές πατάτας</strong>.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Προσοχή στο χρόνο ψησίματος</strong>: Αποσύρουμε αμέσως την κατσαρόλα από τη φωτιά μόλις δέσει η ζύμη. Δεν την αφήνουμε παραπάνω, καθώς αν εξατμιστεί υπερβολική υγρασία, η ζύμη θα στεγνώσει και αυτός είναι ο κύριος λόγος που <strong>τρίβεται και θρυμματίζεται αργότερα</strong>.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Κρύωμα, ζύμωμα &amp; προστασία</strong>: Μεταφέρουμε τη ζύμη σε πάγκο εργασίας ή σε μπολ. Την αφήνουμε λίγα λεπτά να κρυώσει μέχρι να αντέχεται στο άγγιγμα, τη ζυμώνουμε απαλά με τα χέρια για 30–60 δευτερόλεπτα μέχρι να γίνει λεία και μεταξένια, και την κρατάμε σκεπασμένη με <strong>βρεγμένη (νωπή) πετσέτα</strong> καθ' όλη τη διάρκεια που δουλεύουμε για να μην κάνει πέτσα.</p>
+</blockquote></li>
+</ol>
+<figure class="shot"><img src="zymi.jpg" alt="Η ζύμη μόλις έδεσε" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="ph">📷 zymi.jpg</span><figcaption>Η ζύμη μόλις έδεσε</figcaption></figure>
+<h3>4. Άνοιγμα Ζύμης &amp; Κοπή Σχεδίων</h3>
+<ul>
+<li><blockquote>
+<p><strong>Ιδανικό Πάχος</strong>: Ανοίγουμε σε πάχος <strong>3 έως 5 χιλιοστά (mm)</strong>. Αν είναι πιο λεπτό από 3 mm το στολίδι σκεβρώνει και σπάει εύκολα, ενώ αν είναι πιο χοντρό από 5 mm αργεί υπερβολικά να στεγνώσει στο εσωτερικό του.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Το Έξυπνο Κόλπο με τα Τετράδια</strong>: Τοποθετήστε δεξιά και αριστερά από τη ζύμη δύο κοινά σχολικά <strong>τετράδια 50φυλλα</strong>. Ακουμπήστε τις άκρες του πλάστη πάνω στα τετράδια και ανοίξτε το φύλλο. Το ύψος των τετραδίων λειτουργεί ως φυσικός οδηγός ύψους, εξασφαλίζοντας ότι όλα τα στολίδια θα βγουν με απόλυτη ακρίβεια και ομοιομορφία, χωρίς να χρειάζεστε χάρακα.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Κοπή &amp; Τρύπημα</strong>: Κόβουμε τα σχήματα με κουπ πατ της επιλογής μας. Ανοίγουμε άμεσα στο επάνω μέρος μια καθαρή τρύπα για το κορδόνι χρησιμοποιώντας ένα καλαμάκι, ξυλάκι για σουβλάκι ή οδοντογλυφίδα.</p>
+</blockquote></li>
+</ul>
+<figure class="shot"><img src="anoigma.jpg" alt="Άνοιγμα και κοπή σχεδίων" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="ph">📷 anoigma.jpg</span><figcaption>Άνοιγμα και κοπή σχεδίων</figcaption></figure>
+<h3>5. Αποθήκευση &amp; Εργασία την Επόμενη Μέρα</h3>
+<p>Αν δεν προλαβαίνετε να ολοκληρώσετε τα στολίδια την ίδια μέρα:</p>
+<ul>
+<li><blockquote>
+<p>Αφήνουμε τη ζύμη να κρυώσει εντελώς μέσα σε ένα μπολ σκεπασμένη με νωπή πετσέτα.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Μόλις κρυώσει πλήρως σε θερμοκρασία δωματίου, την τυλίγουμε πολύ σφιχτά με διάφανη μεμβράνη τροφίμων, πιέζοντας ώστε να μην παγιδευτεί αέρας.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Την επόμενη ημέρα η ζύμη διατηρεί την ελαστικότητά της και δουλεύεται κανονικά σαν φρεσκοφτιαγμένη.</p>
+</blockquote></li>
+</ul>
+<h3>6. Τι Μπορούμε να Προσθέσουμε στο Ζυμάρι &amp; Άρωμα</h3>
+<ul>
+<li><blockquote>
+<p><strong>Μέσα στην κατσαρόλα</strong>: Δεν βάζουμε τίποτα άλλο εκτός από τα 3 βασικά υλικά (νερό, σόδα, κορν φλάουρ).</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Κατά το πλάσιμο &amp; ζύμωμα</strong>: Μπορούμε να ενσωματώσουμε λίγες σταγόνες ακρυλικό χρώμα, χρώματα ζαχαροπλαστικής ή γενναία ποσότητα χρυσόσκονης (glitter) για λαμπερό εφέ μέσα στη μάζα της ζύμης.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Αρωματικά έλαια &amp; αιθέρια έλαια</strong>: <strong>Μην</strong> προσθέτετε αιθέρια έλαια μέσα στη νωπή ζύμη, γιατί η μυρωδιά εξατμίζεται ολοκληρωτικά κατά το στέγνωμα. Αντ' αυτού, αφήστε το στολίδι να στεγνώσει τελείως και ρίξτε <strong>2 σταγόνες αιθέριο ή αρωματικό έλαιο στην πορώδη πίσω πλευρά του</strong>. Το στολίδι θα το απορροφήσει και θα μοσχοβολάει για καιρό.</p>
+</blockquote></li>
+</ul>
+<h3>7. Στέγνωμα, Αντοχή &amp; Αποφυγή Ρωγμών</h3>
+<p>Το φυσικό στέγνωμα στον αέρα είναι απαραίτητο για την επιτυχία της συνταγής:</p>
+<ul>
+<li><blockquote>
+<p><strong>Όχι φούρνος</strong>: Μην ψήνετε ποτέ τα στολίδια στον φούρνο. Η μαγειρική σόδα αντιδρά έντονα στην ξηρή θερμοκρασία, με αποτέλεσμα τα στολίδια να φουσκώσουν, να παραμορφωθούν και να χάσουν το λευκό τους χρώμα, παίρνοντας μια κιτρινωπή-καφέ απόχρωση.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Χρόνος στεγνώματος</strong>: Αφήνουμε τα στολίδια να στεγνώσουν φυσικά πάνω σε αντικολλητικό χαρτί ψησίματος για <strong>1 έως 2 ημέρες</strong>, ανάλογα με τη θερμοκρασία και την υγρασία του σπιτιού.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Επιτάχυνση &amp; γύρισμα</strong>: Μπορούμε να τοποθετήσουμε τον δίσκο <strong>δίπλα</strong> σε ένα καλοριφέρ ή θερμαντικό σώμα, αλλά <strong>ποτέ επάνω σε αυτό</strong>. Γυρίζουμε τα στολίδια ανάποδα μόνο λίγες φορές (2–3 φορές συνολικά) κατά τη διάρκεια του στεγνώματος, ώστε να ισορροπήσει το στέγνωμα και να μην κυρτώνουν οι άκρες.</p>
+</blockquote></li>
+</ul>
+<h4>Οι 3 Κύριοι Λόγοι που Σπάνε ή Κάνουν Ρωγμές τα Στολίδια</h4>
+<ol type="1">
+<li><blockquote>
+<p><strong>Υπερβολικό ψήσιμο στην κατσαρόλα</strong>: Η ζύμη έχασε πάρα πολλή βασική υγρασία πριν καν ανοιχτεί.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Απότομο στέγνωμα σε έντονη θερμότητα</strong>: Τα στολίδια τοποθετήθηκαν απευθείας επάνω στο καλοριφέρ και αφυδατώθηκαν βίαια.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Συνεχής καταπόνηση &amp; πείραγμα</strong>: Το συνεχές ανακάτεμα, πάτημα και τουμπάρισμα όσο είναι ακόμα υγρά προκαλεί μικρορωγμές που ανοίγουν αργότερα.</p>
+</blockquote></li>
+</ol>
+<h4>Αντοχή στο Χρόνο &amp; Εξωτερικοί Χώροι</h4>
+<p>Όταν στεγνώσουν σωστά, τα στολίδια αυτά αντέχουν πρακτικά για πάντα. Σε εξωτερικό χώρο (π.χ. σε μπαλκόνι) δεν πρόκειται να λιώσουν με λίγη υγρασία ή ψιλόβροχο. Ωστόσο, αν μουλιάσουν σε στάσιμο νερό ή δεχτούν έντονη βροχή, θα μαλακώσουν. Γι' αυτό καλό είναι να αποφεύγονται σημεία που βρέχονται απευθείας, ενώ ένα καλό πέρασμα με βερνίκι προσφέρει εξαιρετική προστασία και ενισχύει την αδιαβροχοποίησή τους.</p>
+<figure class="shot"><img src="stegnoma.jpg" alt="Τα στολίδια στεγνώνουν" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="ph">📷 stegnoma.jpg</span><figcaption>Τα στολίδια στεγνώνουν</figcaption></figure>
+<h3>8. Ιδέες Διακόσμησης &amp; Φινίρισμα</h3>
+<ul>
+<li><blockquote>
+<p><strong>Αποτυπώματα &amp; Ανάγλυφα Σχέδια</strong>: Πιέστε πάνω στη νωπή ζύμη πλεκτά σεμεδάκια/πετσετάκια, φυσικά κλαράκια έλατου, διακοσμητικές σφραγίδες, το ποδαράκι του μωρού σας ή το πατουσάκι του κατοικιδίου σας πριν βάλετε τα στολίδια να στεγνώσουν.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Ζωγραφική &amp; Χρωματισμός</strong>: Αφού στεγνώσουν πλήρως, χρωματίστε τα με υγρές ακουαρέλες για απαλό, ημιδιάφανο εφέ ή με καλυπτικά ακρυλικά χρώματα σε βαζάκι (όπως τα Acualux). Οι μεταλλικές αποχρώσεις—χρυσό, μπρονζέ, ασημί, περλέ—δείχνουν εξαιρετικά αριστοκρατικές πάνω στη λευκή βάση.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Ντεκουπάζ (Decoupage)</strong>: Ξεχωρίστε το εμπριμέ φύλλο από χαρτοπετσέτες με χριστουγεννιάτικα μοτίβα και κολλήστε τα προσεκτικά με κόλλα ντεκουπάζ. Το στολίδι πρέπει να είναι <strong>100% στεγνό</strong> πριν την εφαρμογή, αλλιώς η παγιδευμένη υγρασία θα φουσκώσει και θα ξεκολλήσει τη χαρτοπετσέτα.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Χρυσόσκονη &amp; Τεχνητό Χιόνι</strong>: Χρησιμοποιήστε έτοιμες χρυσόκολλες ή απλώστε απλή χειροτεχνική κόλλα με πινέλο στα περιθώρια και πασπαλίστε με λεπτή χρυσόσκονη (glitter) ή ανάγλυφο τεχνητό χιόνι.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Βερνίκι &amp; Υγρό Γυαλί (UV Resin)</strong>: Περάστε ένα προστατευτικό βερνίκι νερού (το γυαλιστερό δίνει εξαιρετικά εντυπωσιακό βάθος και λάμψη) ή εφαρμόστε υγρό γυαλί / ρητίνη UV και πολυμερίστε με λάμπα για απόλυτα γυάλινο αποτέλεσμα τύπου σμάλτου.</p>
+</blockquote></li>
+<li><blockquote>
+<p><strong>Κρέμασμα &amp; Τελικές Πινελιές</strong>: Περάστε κορδέλα, σπάγκο ή διακοσμητική φουντίτσα από την τρύπα, και γράψτε στο πίσω μέρος με λεπτό μαρκαδοράκι τη χρονιά (π.χ. 2027) ως γλυκό ενθύμιο.</p>
+</blockquote></li>
+</ul>
+<div class="gallery"><figure class="shot"><img src="stolidi1.jpg" alt="Στολίδι 1" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="ph">📷 stolidi1.jpg</span><figcaption>Στολίδι 1</figcaption></figure>
+<figure class="shot"><img src="stolidi2.jpg" alt="Στολίδι 2" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="ph">📷 stolidi2.jpg</span><figcaption>Στολίδι 2</figcaption></figure>
+<figure class="shot"><img src="stolidi3.jpg" alt="Στολίδι 3" onerror="this.parentNode.classList.add('empty');this.remove()"><span class="ph">📷 stolidi3.jpg</span><figcaption>Στολίδι 3</figcaption></figure>
+</div>
+</div>
+
+  <div class="endmark">🎄⭐🎁</div>
+</article>
+</main>
+
+<script>
+const a=document.getElementById('audio'),btn=document.getElementById('playBtn'),ic=document.getElementById('playIcon'),lb=document.getElementById('playLabel'),fillEl=document.getElementById('barFill'),tm=document.getElementById('time'),fbEl=document.getElementById('fb');
+const fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function ui(){const p=!a.paused&&!a.ended;btn.classList.toggle('playing',p);ic.textContent=p?'⏸️':'▶️';lb.textContent=p?'Παύση':'Άκουσε τον οδηγό'}
+function toggleAudio(){fbEl.textContent='';if(a.paused){a.play().catch(()=>{fbEl.textContent='Δεν βρέθηκε το αρχείο ήχου 🎧'})}else a.pause()}
+function seek(e){if(!a.duration)return;const r=e.currentTarget.getBoundingClientRect();a.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*a.duration}
+a.addEventListener('play',ui);a.addEventListener('pause',ui);a.addEventListener('ended',()=>{ui();fillEl.style.width='0';a.currentTime=0});
+a.addEventListener('timeupdate',()=>{fillEl.style.width=(a.duration?a.currentTime/a.duration*100:0)+'%';tm.textContent=fmt(a.currentTime)+' / '+fmt(a.duration)});
+a.addEventListener('loadedmetadata',()=>{tm.textContent='0:00 / '+fmt(a.duration)});
+a.addEventListener('error',()=>{fbEl.textContent='Δεν βρέθηκε το αρχείο ήχου 🎧'});
+</script>
+</body>
+</html>
