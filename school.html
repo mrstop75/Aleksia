@@ -91,6 +91,12 @@ label>input:checked+span{background:#ffe0f5;box-shadow:0 0 0 3px var(--pink)}
 .act button{padding:11px 22px;border-radius:30px;background:#f0e8ff;color:var(--dviolet);font-family:'Fredoka One',cursive;font-size:1rem}
 .act .p{background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff}
 #toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;padding:12px 22px;border-radius:30px;z-index:1100;font-family:'Fredoka One',cursive;font-size:1.1rem;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.eq{font-size:clamp(1.8rem,8vw,3rem)}
+.stage.many{gap:6px}
+.many .item{width:34px;height:34px;font-size:1.1rem;border-width:2px;border-radius:9px}
+.many .item.t{font-size:.9rem}
+.many .grp{display:grid;grid-template-columns:repeat(10,auto);gap:2px;padding:6px}
+.many .em{font-size:1.1rem}
 </style></head>
 <body>
 <div class="deco">🦄</div><div class="deco">🌈</div><div class="deco">⭐</div><div class="deco">🦄</div><div class="deco">🌈</div><div class="deco">✨</div><div class="deco">💜</div><div class="deco">🌸</div>
@@ -144,7 +150,7 @@ label>input:checked+span{background:#ffe0f5;box-shadow:0 0 0 3px var(--pink)}
 <form onsubmit="saveCfg(event)"><label class="f">Λέξεις (με κόμμα). Για εικόνα γράψε λέξη=🍎</label>
 <textarea id="cWords" rows="4" required></textarea>
 <small>Λέξεις χωρίς εικόνα εμφανίζονται με 🔤. Για δύο λέξεις γράψε π.χ. το παπί=🦆</small>
-<label class="f">Μέγιστος αριθμός:</label><div class="mx"><label><input type="radio" name="mx" value="5"><span>Έως 5</span></label><label><input type="radio" name="mx" value="10"><span>Έως 10</span></label></div>
+<label class="f">Μέγιστος αριθμός:</label><div class="mx"><label><input type="radio" name="mx" value="5"><span>Έως 5</span></label><label><input type="radio" name="mx" value="10"><span>Έως 10</span></label><label><input type="radio" name="mx" value="20"><span>Έως 20</span></label><label><input type="radio" name="mx" value="100"><span>Έως 100</span></label></div>
 <label class="f">Εφεδρική φωνή (αν δεν παίξει η φωνή της Google):</label><select id="cVoice"></select><small id="vNote" style="color:#e11d48"></small>
 <button type="button" class="say" style="margin-top:10px" onclick="say('Καλημέρα! Πάμε να παίξουμε!')">▶ Δοκιμή φωνής</button>
 <div class="act"><button class="p">Αποθήκευση ✓</button><button type="button" onclick="$('cfg').classList.add('hide')">Άκυρο</button></div></form></div></div>
@@ -257,15 +263,20 @@ function setMode(m){mm=m;snd.boop();$('mCount').classList.toggle('on',m==='count
  $('mWrap').classList.toggle('hide',m!=='count');$('mQ').textContent=m==='count'?'Πάτησε κάθε εικόνα για να μετρήσεις!':'Πόσα είναι όλα μαζί;';nextMath()}
 function nextMath(){clearTimeout(timer);mc=0;mLock=false;$('mN').textContent=0;fb($('mFb'),'');$('mLim').textContent=C.max;
  const st=$('stage'),c=$('mChoices'),e=EMO[rnd(EMO.length)],max=C.max;st.replaceChildren();c.replaceChildren();
- if(mm==='count'){mt=rnd(max)+1;
+ mt=mm==='count'?rnd(max)+1:rnd(max-1)+2;
+ st.classList.toggle('many',mt>20);
+ if(mm==='count'){
   for(let i=0;i<mt;i++){const b=el('button','item',e);
-   b.onclick=()=>{if(b.dataset.t)return;b.dataset.t=1;mc++;snd.tap(mc);say(String(mc));b.classList.add('t');b.textContent=mc;$('mN').textContent=mc;
-   };st.append(b)}}
- else{const lim=max<=5?5:10,a=rnd(lim-1)+1,b=rnd(lim-a)+1;mt=a+b;
-  [a,b].forEach((n,i)=>{if(i)st.append(el('div','em','➕'));const g=el('div','grp');
+   b.onclick=()=>{if(b.dataset.t)return;b.dataset.t=1;mc++;snd.tap(mc);say(String(mc));b.classList.add('t');b.textContent=mc;$('mN').textContent=mc};
+   st.append(b)}}
+ else{let parts;
+  if(mt>15&&Math.random()<.6){const a=rnd(mt-2)+1,b=rnd(mt-a-1)+1;parts=[a,b,mt-a-b]}
+  else{const a=rnd(mt-1)+1;parts=[a,mt-a]}
+  parts.forEach((n,i)=>{if(i)st.append(el('div','em','➕'));const g=el('div','grp');
    for(let j=0;j<n;j++){const s=el('span','em',e);s.onclick=()=>{snd.boop();s.classList.toggle('dim')};g.append(s)}st.append(g)});
-  st.append(el('div','eq',`${a} + ${b} = ?`))}
- const lim2=mm==='count'?max:(max<=5?5:10),s=new Set([mt]);while(s.size<3)s.add(rnd(lim2)+1);
+  st.append(el('div','eq',parts.join(' + ')+' = ?'))}
+ const s=new Set([mt]),near=shuffle([-10,-2,-1,1,2,10]).map(d=>mt+d).filter(n=>n>=1&&n<=max);
+ while(s.size<3)s.add(max>10&&near.length?near.pop():rnd(max)+1);
  shuffle([...s]).forEach(n=>{const b=el('button','num',n);
   b.onclick=()=>{if(mLock)return;
    if(n===mt){mLock=true;b.classList.add('good');win($('mFb'),String(mt));timer=setTimeout(nextMath,1800)}
