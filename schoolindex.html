@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📚 Το Σχολείο της Αλεξίας 🦄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #9b4dca 0%, #7b2cbf 48%, #5a189a 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 22px 16px 52px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Floating Unicorns, Stars & Sparkles */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-emoji {
+      position: absolute;
+      font-size: 1.9rem;
+      opacity: 0.35;
+      animation: floatUpDown 5.5s ease-in-out infinite;
+    }
+
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .top-emojis {
+      font-size: 1.5rem;
+      letter-spacing: 8px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 4px 0 10px;
+      font-size: clamp(1.9rem, 6vw, 2.5rem);
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 4px 12px rgba(45, 10, 75, 0.45);
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #f8e8ff;
+      line-height: 1.5;
+    }
+
+    /* Yellow Pill Buttons (Matching existing index style) */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kingdom-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(180deg, #ffe033 0%, #ffd000 100%);
+      color: #6a1b9a;
+      font-weight: 900;
+      font-size: 1.32rem;
+      padding: 18px 24px;
+      border-radius: 999px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(255, 224, 102, 0.45), 0 5px 0 #d4a000;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      line-height: 1.25;
+    }
+
+    .kingdom-btn:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 8px 22px rgba(255, 224, 102, 0.6), 0 6px 0 #d4a000;
+    }
+
+    .kingdom-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 10px rgba(255, 224, 102, 0.4), 0 2px 0 #d4a000;
+    }
+
+    /* Back to Main Kingdom Button */
+    .back-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(180deg, #ff85c0 0%, #ff4d94 100%);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.2rem;
+      padding: 16px 24px;
+      border-radius: 999px;
+      border: 4px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(255, 105, 180, 0.45), 0 5px 0 #c91863;
+      margin-bottom: 16px;
+      transition: transform 0.14s ease;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .back-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Message Box Button */
+    .inbox-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.12rem;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: background 0.15s, transform 0.14s;
+    }
+
+    .inbox-btn:hover {
+      background: rgba(255, 255, 255, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .bottom-sparkles {
+      margin-top: 22px;
+      font-size: 1.3rem;
+      letter-spacing: 8px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-bg" aria-hidden="true">
+    <span class="float-emoji" style="top: 6%; left: 7%; animation-delay: 0s;">🦄</span>
+    <span class="float-emoji" style="top: 14%; right: 8%; animation-delay: 1s;">⭐</span>
+    <span class="float-emoji" style="top: 36%; left: 5%; animation-delay: 2s;">🌈</span>
+    <span class="float-emoji" style="top: 52%; right: 6%; animation-delay: 0.6s;">✨</span>
+    <span class="float-emoji" style="top: 72%; left: 8%; animation-delay: 1.6s;">🌸</span>
+    <span class="float-emoji" style="top: 84%; right: 9%; animation-delay: 2.5s;">🦄</span>
+  </div>
+
+  <div class="container">
+    <div class="top-emojis">🦄 ⭐ 🌈 ✨ 🌸 🦄</div>
+    <h1>Το Σχολείο της Αλεξίας!</h1>
+    <p class="subtitle">
+      Αυτό είναι!<br>
+      Ας μάθουμε παρέα!
+    </p>
+
+    <!-- The Learning Buttons -->
+    <div class="btn-stack">
+      <a href="school.html" class="kingdom-btn">Σχολείο φιλών ✏️</a>
+      <a href="color-by-math.htmll" class="kingdom-btn">Ζωγραφική με Μαθηματικά 🎮</a>
+      <a href="game.html" class="kingdom-btn">ΑΛΦΑΒΗΤΟ 🎮</a>
+      <a href="english2.html" class="kingdom-btn">Μαθαίνω Αγγλικά 🇬🇧</a>
+      <a href="LT.html" class="kingdom-btn">Μαθαίνω Λιθουανικά 🇱🇹</a>
+    </div>
+
+    <!-- Back to Main Kingdom -->
+    <a href="index.html" class="back-btn">🏰 Πίσω στο Βασίλειο 🦄</a>
+
+    <!-- Aleksia's Message Box -->
+    <div>
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSftQvbJWGhmQDUJiOEo9lEfHGFpRau6RYgTjYwggVz_ZNmwyw/viewform"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inbox-btn"
+      >
+        ΣΤΕΙΛΕ ΜΟΥ 💌
+      </a>
+    </div>
+
+    <div class="bottom-sparkles" aria-hidden="true">✨ ⭐ ✨ ⭐ ✨</div>
+  </div>
+
+</body>
+</html>
