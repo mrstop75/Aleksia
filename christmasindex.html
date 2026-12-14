@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Το Χριστουγεννιάτικο Βασίλειο της Αλεξίας 🎅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #d62828;
+      --red-dark: #9e1919;
+      --green: #1b6b3a;
+      --green-light: #2d9354;
+      --gold: #f4a226;
+      --gold-light: #fff3cd;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text: #2b2129;
+      --muted: #6c5b66;
+      --shadow: 0 10px 28px rgba(120, 20, 30, 0.16);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(160deg, #b81d24 0%, #165b33 52%, #0f3d24 100%);
+      overflow-x: hidden;
+      position: relative;
+      padding: 18px 16px 52px;
+    }
+
+    /* Falling Snowflakes */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -40px;
+      color: #ffffff;
+      user-select: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(50vh) translateX(18px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(105vh) translateX(-12px) rotate(360deg);
+      }
+    }
+
+    /* Floating Candy Canes & Christmas Baubles */
+    .floating-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .decor-item {
+      position: absolute;
+      font-size: 2.1rem;
+      opacity: 0.3;
+      animation: floatBob 6s ease-in-out infinite;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-16px) rotate(8deg); }
+    }
+
+    /* Main Container */
+    .hub-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation Strip */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #e6ccb2;
+      transition: transform 0.12s, background 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn:hover {
+      background: #fff9ec;
+    }
+
+    .pill-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #e6ccb2;
+    }
+
+    .pill-btn.sound-on {
+      background: #d8f3dc;
+      box-shadow: 0 4px 0 #95d5b2;
+    }
+
+    /* Hero Welcome Card */
+    .hero-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 26px 22px 24px;
+      box-shadow: var(--shadow);
+      border: 3px solid #ffd166;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .garland-row {
+      font-size: 1.5rem;
+      letter-spacing: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hero-emblem {
+      font-size: 4.2rem;
+      line-height: 1.1;
+      margin: 4px 0;
+      display: inline-block;
+      animation: gentleBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    h1 {
+      margin: 6px 0 8px;
+      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+      font-weight: 900;
+      color: var(--red);
+      text-shadow: 0 2px 0 #ffe5ec;
+    }
+
+    .welcome-text {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .sub-cta {
+      display: inline-block;
+      background: #fff3cd;
+      border: 2px dashed #f4a226;
+      color: #6b3e08;
+      font-weight: 900;
+      font-size: 1rem;
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    /* Activity Cards Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .portal-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-5px) scale(1.015);
+    }
+
+    .portal-card:active {
+      transform: translateY(2px);
+    }
+
+    .portal-card.card-game {
+      border: 3px solid #f4a226;
+      box-shadow: 0 7px 0 #d48c1c, var(--shadow);
+    }
+
+    .portal-card.card-ornaments {
+      border: 3px solid #2d9354;
+      box-shadow: 0 7px 0 #1b6b3a, var(--shadow);
+    }
+
+    .portal-icon {
+      font-size: 4rem;
+      line-height: 1;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.12));
+    }
+
+    .portal-title {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--red);
+      margin: 0 0 6px;
+    }
+
+    .card-ornaments .portal-title {
+      color: var(--green);
+    }
+
+    .portal-desc {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+
+    .portal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .card-game .portal-badge {
+      background: linear-gradient(135deg, #d62828, #f77f00);
+    }
+
+    .card-ornaments .portal-badge {
+      background: linear-gradient(135deg, #2d9354, #1b6b3a);
+    }
+
+    /* Return to Main Kingdom Card */
+    .kingdom-return-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 243, 205, 0.96));
+      border: 3px solid #ffd166;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .kingdom-return-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 13px 26px;
+      border-radius: 999px;
+      box-shadow: 0 5px 0 #5a189a;
+      transition: transform 0.12s;
+    }
+
+    .kingdom-return-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #5a189a;
+    }
+
+    /* Aleksia's Inbox Card */
+    .inbox-card {
+      background: var(--card-bg);
+      border: 3px solid #f4a226;
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .inbox-title {
+      margin: 4px 0 6px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    .inbox-desc {
+      margin: 0 0 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .inbox-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #d62828, #e63946);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 1.08rem;
+      padding: 12px 26px;
+      border-radius: 999px;
+      box-shadow: 0 5px 0 #9e1919;
+      transition: transform 0.12s;
+    }
+
+    .inbox-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #9e1919;
+    }
+
+    .inbox-note {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .footer-garland {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 1.3rem;
+      letter-spacing: 8px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Snowflakes -->
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <!-- Floating Candy Canes & Christmas Baubles -->
+  <div class="floating-decor" aria-hidden="true">
+    <span class="decor-item" style="top: 7%; left: 5%; animation-delay: 0s;">🍬</span>
+    <span class="decor-item" style="top: 14%; right: 6%; animation-delay: 1.2s;">🔴</span>
+    <span class="decor-item" style="top: 42%; left: 3%; animation-delay: 2.1s;">🟢</span>
+    <span class="decor-item" style="top: 55%; right: 4%; animation-delay: 0.7s;">🍬</span>
+    <span class="decor-item" style="top: 76%; left: 6%; animation-delay: 1.8s;">🟡</span>
+    <span class="decor-item" style="top: 84%; right: 7%; animation-delay: 2.8s;">🎄</span>
+  </div>
+
+  <div class="hub-wrap">
+    <!-- Top Control Strip -->
+    <nav class="top-nav">
+      <a href="https://aleksiaskingdom.com/" class="pill-btn">🏰 Το Βασίλειο της Αλεξίας</a>
+      <button type="button" class="pill-btn sound-on" id="greetBtn">🔊 Άκουσε ευχή</button>
+    </nav>
+
+    <!-- Hero Card -->
+    <header class="hero-card">
+      <div class="garland-row">🍬 🔴 🎄 🟢 🍬 🟡 🎄 🔴 🍬</div>
+      <div class="hero-emblem">🎅🎄🦌</div>
+      <h1>Το Χριστουγεννιάτικο Βασίλειο της Αλεξίας</h1>
+      <p class="welcome-text">✨ Καλώς ήρθατε στη Χριστουγεννιάτικη γωνιά μας! ✨</p>
+      <div class="sub-cta">🎁 Διάλεξε τι θέλεις να παίξεις σήμερα! 🎁</div>
+    </header>
+
+    <!-- Main Christmas Destinations Grid -->
+    <section class="menu-grid">
+      <!-- Card 1: Christmas Game -->
+      <a href="https://aleksiaskingdom.com/christmas.html" class="portal-card card-game">
+        <div class="portal-icon">🛷🎁</div>
+        <h2 class="portal-title">Το Χριστουγεννιάτικο Εργαστήρι</h2>
+        <p class="portal-desc">
+          Τρίγωνα Κάλαντα, χριστουγεννιάτικες λέξεις, μαθηματικά έως το 20 και δώρα για το έλκηθρο!
+        </p>
+        <span class="portal-badge">🎮 Παίξε τώρα ➜</span>
+      </a>
+
+      <!-- Card 2: Christmas Decorations / Stolidia -->
+      <a href="https://aleksiaskingdom.com/stolidia.html" class="portal-card card-ornaments">
+        <div class="portal-icon">🎄🔴</div>
+        <h2 class="portal-title">Χριστουγεννιάτικα Στολίδια</h2>
+        <p class="portal-desc">
+          Στόλισε το χριστουγεννιάτικο δέντρο με λαμπερές μπάλες, ζαχαρωτά και αστέρια!
+        </p>
+        <span class="portal-badge">✨ Στόλισε ➜</span>
+      </a>
+    </section>
+
+    <!-- Back to Main Kingdom Card -->
+    <section class="kingdom-return-card">
+      <p style="margin: 0 0 12px; font-weight: 800; color: var(--muted);">
+        Θέλεις να επιστρέψεις στην αρχική σελίδα με όλα τα παιχνίδια;
+      </p>
+      <a href="https://aleksiaskingdom.com/" class="kingdom-return-btn">
+        <span>🦄</span>
+        <span>Πίσω στο Βασίλειο της Αλεξίας</span>
+        <span>🏰</span>
+      </a>
+    </section>
+
+    <!-- Aleksia's Inbox Card -->
+    <section class="inbox-card">
+      <div style="font-size: 2.3rem; line-height: 1.1;">📬💌</div>
+      <h2 class="inbox-title">Το Γραμματοκιβώτιο της Αλεξίας!</h2>
+      <p class="inbox-desc">
+        Θέλεις να στείλεις μια χριστουγεννιάτικη ευχή ή ένα μήνυμα στην Αλεξία;
+      </p>
+      <a
+        href="https://docs.google.com/forms/d/e/1FAIpQLSftQvbJWGhmQDUJiOEo9lEfHGFpRau6RYgTjYwggVz_ZNmwyw/viewform"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inbox-btn"
+      >
+        <span>✍️</span>
+        <span>Άνοιξε το Γραμματοκιβώτιο</span>
+        <span>↗</span>
+      </a>
+      <p class="inbox-note">🔒 Ασφαλές & Προσωπικό. Μόνο η Αλεξία και η οικογένειά της το διαβάζουν.</p>
+    </section>
+
+    <div class="footer-garland" aria-hidden="true">❄️ 🍬 🔴 🎄 🟢 🍬 ❄️</div>
+  </div>
+
+  <script>
+    /* Falling Snowflakes */
+    function initSnow() {
+      const container = document.getElementById('snowContainer');
+      const flakes = ['❄️', '❅', '❆', '•'];
+      for (let i = 0; i < 32; i++) {
+        const span = document.createElement('span');
+        span.className = 'snowflake';
+        span.textContent = flakes[i % flakes.length];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.fontSize = (0.75 + Math.random() * 1.1) + 'rem';
+        span.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+        span.style.animationDuration = (6 + Math.random() * 8) + 's';
+        span.style.animationDelay = (-Math.random() * 10) + 's';
+        container.appendChild(span);
+      }
+    }
+
+    /* Greek TTS Greeting */
+    function speakGreeting() {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(
+        'Καλώς ήρθατε στο Χριστουγεννιάτικο Βασίλειο της Αλεξίας! Καλά Χριστούγεννα!'
+      );
+      utter.lang = 'el-GR';
+      utter.rate = 0.92;
+      utter.pitch = 1.08;
+      const voices = window.speechSynthesis.getVoices();
+      const elVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('el'));
+      if (elVoice) utter.voice = elVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    document.getElementById('greetBtn').addEventListener('click', speakGreeting);
+
+    initSnow();
+  </script>
+</body>
+</html>
