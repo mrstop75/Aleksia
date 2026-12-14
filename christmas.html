@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Το Χριστουγεννιάτικο Εργαστήρι 🛷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #d62828;
+      --red-dark: #9e1919;
+      --green: #1b6b3a;
+      --green-light: #2d9354;
+      --gold: #f4a226;
+      --gold-light: #fff3cd;
+      --cream: #fffdf9;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text: #2b2129;
+      --muted: #6c5b66;
+      --shadow: 0 10px 28px rgba(120, 20, 30, 0.14);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(160deg, #b81d24 0%, #165b33 52%, #0f3d24 100%);
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 48px;
+    }
+
+    /* Falling Snowflakes */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -40px;
+      color: #ffffff;
+      user-select: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(50vh) translateX(18px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(105vh) translateX(-12px) rotate(360deg);
+      }
+    }
+
+    /* Floating Candy Canes & Baubles Background */
+    .floating-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .decor-item {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.28;
+      animation: floatBob 6s ease-in-out infinite;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-16px) rotate(8deg); }
+    }
+
+    /* Main Container */
+    .app-wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header Card */
+    .header-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border: 3px solid #ffd166;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .top-garland {
+      font-size: 1.35rem;
+      letter-spacing: 6px;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 4px 0;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 900;
+      color: var(--red);
+      text-shadow: 0 2px 0 #ffe5ec;
+    }
+
+    .subtitle {
+      margin: 0 0 12px;
+      font-weight: 800;
+      color: var(--green);
+      font-size: 1.02rem;
+    }
+
+    /* Top Control Bar */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: #fff4e6;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #e6ccb2;
+      transition: transform 0.12s, background 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #e6ccb2;
+    }
+
+    .pill-btn.active-sound {
+      background: #d8f3dc;
+      box-shadow: 0 3px 0 #95d5b2;
+    }
+
+    .gift-badge {
+      background: linear-gradient(135deg, #d62828, #f77f00);
+      color: #fff;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 1rem;
+      box-shadow: 0 3px 0 #9e1919;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Santa's Sleigh Progress Tracker */
+    .sleigh-tracker {
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      color: #fff;
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      border: 2px solid #ffd166;
+      box-shadow: var(--shadow);
+    }
+
+    .sleigh-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .sleigh-slots {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 4px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px;
+      border-radius: 14px;
+    }
+
+    .slot-box {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .slot-box.filled {
+      background: #fff3cd;
+      transform: scale(1.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .slot-sleigh {
+      font-size: 1.55rem;
+      text-align: center;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 11px 6px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .tab-btn span.tab-icon {
+      font-size: 1.35rem;
+    }
+
+    .tab-btn.active {
+      background: #ffd166;
+      color: #5c1916;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #d49b1a;
+    }
+
+    /* Main Activity Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      border: 3px solid #ffffff;
+      text-align: center;
+      min-height: 360px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--red);
+      margin: 0 0 6px;
+    }
+
+    .section-hint {
+      color: var(--muted);
+      font-weight: 700;
+      margin: 0 0 16px;
+      font-size: 0.98rem;
+    }
+
+    /* Big Audio Speak Button */
+    .speak-btn {
+      border: none;
+      background: linear-gradient(135deg, #2d9354, #1b6b3a);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #104524;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      transition: transform 0.12s;
+    }
+
+    .speak-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #104524;
+    }
+
+    /* Trigona Kalanta Activity */
+    .verse-badge {
+      display: inline-block;
+      background: #ffe5ec;
+      color: var(--red);
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .carol-box {
+      background: #fff9ec;
+      border: 2px dashed #f4a226;
+      border-radius: 20px;
+      padding: 18px 14px;
+      margin-bottom: 18px;
+      font-size: 1.25rem;
+      line-height: 1.85;
+      font-weight: 800;
+      color: #3d2c2e;
+    }
+
+    .carol-line {
+      padding: 4px 8px;
+      border-radius: 10px;
+      transition: background 0.25s;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 115px;
+      padding: 2px 12px;
+      border-bottom: 3px solid var(--red);
+      color: var(--red);
+      background: #fff;
+      border-radius: 10px;
+      font-weight: 900;
+    }
+
+    /* Choice Buttons Grid */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .choice-btn {
+      border: 3px solid #ffd166;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1.25rem;
+      padding: 15px 12px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #e9c46a;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .choice-btn:hover {
+      background: #fff9e6;
+    }
+
+    .choice-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #e9c46a;
+    }
+
+    .choice-btn.correct {
+      background: #d8f3dc;
+      border-color: #2d9354;
+      box-shadow: 0 5px 0 #1b6b3a;
+      color: #14532d;
+    }
+
+    .choice-btn.wrong {
+      background: #ffe5e5;
+      border-color: #d62828;
+      animation: shake 0.35s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Word Picture Card */
+    .big-emoji {
+      font-size: 5rem;
+      line-height: 1.1;
+      margin: 6px 0 12px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+    }
+
+    /* Letter Builder (Φτιάξε τη λέξη) */
+    .word-slots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .letter-slot {
+      width: 48px;
+      height: 54px;
+      border-radius: 14px;
+      border: 3px dashed #d62828;
+      background: #fff8f8;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-slot.filled {
+      border-style: solid;
+      background: #fff3cd;
+      border-color: #f4a226;
+      color: #2b2129;
+    }
+
+    .letter-bank {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .letter-tile {
+      width: 52px;
+      height: 56px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #ffffff, #ffe8d6);
+      border: 2px solid #f4a226;
+      box-shadow: 0 4px 0 #d48c1c;
+      font-family: inherit;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .letter-tile:disabled {
+      opacity: 0.32;
+      cursor: default;
+      transform: translateY(3px);
+      box-shadow: none;
+    }
+
+    /* Math Section (Up to 20) */
+    .math-visual {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #f8fbf9;
+      border: 2px solid #b7e4c7;
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .math-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      max-width: 260px;
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 14px;
+      border: 2px solid #d8f3dc;
+    }
+
+    .count-item {
+      font-size: 1.55rem;
+      cursor: pointer;
+      transition: transform 0.15s;
+      user-select: none;
+    }
+
+    .count-item.counted {
+      transform: scale(1.22);
+      filter: drop-shadow(0 0 6px #ffd166);
+    }
+
+    .count-item.crossed {
+      opacity: 0.28;
+      text-decoration: line-through;
+    }
+
+    .math-op {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--red);
+    }
+
+    .math-equation {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--green);
+      margin: 8px 0;
+    }
+
+    .count-pill {
+      display: inline-block;
+      background: #fff3cd;
+      border: 2px solid #ffd166;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    /* Next Button & Feedback Banner */
+    .feedback-msg {
+      min-height: 32px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 12px 0 6px;
+      color: var(--green);
+    }
+
+    .next-btn {
+      border: none;
+      background: linear-gradient(135deg, #d62828, #b81d24);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 12px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #7f1010;
+      margin-top: 8px;
+    }
+
+    .next-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #7f1010;
+    }
+
+    /* Rewards / Gifts Tab */
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .milestone-card {
+      background: #f8f9fa;
+      border: 2px solid #dee2e6;
+      border-radius: 18px;
+      padding: 14px 10px;
+      opacity: 0.55;
+    }
+
+    .milestone-card.unlocked {
+      background: linear-gradient(180deg, #fff9db, #ffe8a1);
+      border-color: #f4a226;
+      opacity: 1;
+      box-shadow: 0 4px 10px rgba(244, 162, 38, 0.25);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 25, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 24px;
+      padding: 22px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      border: 3px solid #ffd166;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .avatar-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
+    .avatar-opt {
+      font-size: 1.8rem;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: 2px solid #eee;
+      background: #fafafa;
+      cursor: pointer;
+    }
+
+    .avatar-opt.selected {
+      border-color: var(--red);
+      background: #ffe5ec;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid #ddd;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 8px 0 12px;
+    }
+
+    /* Flying Gift Celebration */
+    .flying-gift {
+      position: fixed;
+      font-size: 3rem;
+      z-index: 100;
+      pointer-events: none;
+      animation: flyGift 1.1s ease-out forwards;
+    }
+
+    @keyframes flyGift {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      60% { transform: translate(-50%, -140px) scale(1.4); opacity: 1; }
+      100% { transform: translate(-50%, -220px) scale(0.9); opacity: 0; }
+    }
+
+    @media (max-width: 540px) {
+      .tabs {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+      }
+      .tab-btn {
+        font-size: 0.78rem;
+        padding: 9px 2px;
+      }
+      .sleigh-slots {
+        gap: 2px;
+        padding: 6px;
+      }
+      .slot-box {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Snowflakes -->
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <!-- Floating Candy Canes & Christmas Baubles -->
+  <div class="floating-decor" aria-hidden="true">
+    <span class="decor-item" style="top: 8%; left: 5%; animation-delay: 0s;">🍬</span>
+    <span class="decor-item" style="top: 15%; right: 7%; animation-delay: 1.2s;">🔴</span>
+    <span class="decor-item" style="top: 38%; left: 3%; animation-delay: 2.1s;">🟢</span>
+    <span class="decor-item" style="top: 52%; right: 4%; animation-delay: 0.7s;">🍬</span>
+    <span class="decor-item" style="top: 74%; left: 6%; animation-delay: 1.8s;">🟡</span>
+    <span class="decor-item" style="top: 82%; right: 8%; animation-delay: 2.8s;">🎄</span>
+  </div>
+
+  <div class="app-wrap">
+    <!-- Header Card -->
+    <header class="header-card">
+      <div class="top-garland">🍬 🔴 🎄 🟢 🍬 🟡 🎄 🔴 🍬</div>
+      <h1>🎅 Το Χριστουγεννιάτικο Εργαστήρι 🛷</h1>
+      <p class="subtitle">✨ Βοήθησε τον Άγιο Βασίλη να γεμίσει το έλκηθρο με δώρα! ✨</p>
+
+      <div class="control-bar">
+        <a href="index.html" class="pill-btn" title="Πίσω στο Βασίλειο">🏰</a>
+        <button class="pill-btn" id="openNameBtn">✏️ <span id="playerNameLabel">Αλεξία</span></button>
+        <button class="pill-btn active-sound" id="toggleSoundBtn">🔊</button>
+        <button class="pill-btn" id="openSettingsBtn">⚙️</button>
+        <div class="gift-badge">
+          <span id="playerAvatarBadge">👧</span>
+          <span>🎁 Δώρα: <strong id="giftCount">0</strong></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Santa's Sleigh Progress Bar -->
+    <section class="sleigh-tracker">
+      <div class="sleigh-header">
+        <span>🎁 Γέμισε το έλκηθρο (10 δώρα για απογείωση!):</span>
+        <span id="sleighCounterText">0 / 10</span>
+      </div>
+      <div class="sleigh-slots" id="sleighSlots"></div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="kalanta">
+        <span class="tab-icon">🎶</span>
+        <span>Κάλαντα</span>
+      </button>
+      <button class="tab-btn" data-tab="reading">
+        <span class="tab-icon">🎄</span>
+        <span>Λέξεις</span>
+      </button>
+      <button class="tab-btn" data-tab="builder">
+        <span class="tab-icon">🧩</span>
+        <span>Φτιάξε</span>
+      </button>
+      <button class="tab-btn" data-tab="math">
+        <span class="tab-icon">🔢</span>
+        <span>Αριθμοί</span>
+      </button>
+      <button class="tab-btn" data-tab="gifts">
+        <span class="tab-icon">🛷</span>
+        <span>Δώρα</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: TRIGONA KALANTA -->
+    <main class="card" id="tab-kalanta">
+      <h2 class="section-title">🎶 Τρίγωνα Κάλαντα</h2>
+      <p class="section-hint">Άκουσε το τραγούδι και διάλεξε τη λέξη που λείπει!</p>
+
+      <div class="verse-badge" id="verseBadge">Στροφή 1 από 5</div><br>
+      <button class="speak-btn" id="speakCarolBtn">🔊 Άκουσε τη στροφή</button>
+
+      <div class="carol-box" id="carolBox"></div>
+
+      <div class="choices-grid" id="carolChoices"></div>
+      <div class="feedback-msg" id="carolFeedback"></div>
+      <button class="next-btn" id="nextCarolBtn" style="display:none;">Επόμενη στροφή ➜</button>
+    </main>
+
+    <!-- TAB 2: CHRISTMAS WORDS READING -->
+    <main class="card" id="tab-reading" style="display:none;">
+      <h2 class="section-title">🎄 Διάβασε τη Χριστουγεννιάτικη Λέξη</h2>
+      <p class="section-hint">Βρες τη σωστή λέξη για την εικόνα!</p>
+
+      <div class="big-emoji" id="readEmoji">🎄</div>
+      <button class="speak-btn" id="speakWordBtn">🔊 Άκουσε τη λεξούλα</button>
+
+      <div class="choices-grid" id="readChoices"></div>
+      <div class="feedback-msg" id="readFeedback"></div>
+      <button class="next-btn" id="nextReadBtn" style="display:none;">Επόμενο ➜</button>
+    </main>
+
+    <!-- TAB 3: WORD BUILDER -->
+    <main class="card" id="tab-builder" style="display:none;">
+      <h2 class="section-title">🧩 Φτιάξε τη λέξη</h2>
+      <p class="section-hint">Πάτα τα γράμματα με τη σωστή σειρά!</p>
+
+      <div class="big-emoji" id="buildEmoji">🎁</div>
+      <button class="speak-btn" id="speakBuildBtn">🔊 Άκουσε</button>
+
+      <div class="word-slots" id="wordSlots"></div>
+      <div class="letter-bank" id="letterBank"></div>
+
+      <div>
+        <button class="pill-btn" id="clearBuildBtn">🗑️ Σβήσε</button>
+      </div>
+      <div class="feedback-msg" id="buildFeedback"></div>
+      <button class="next-btn" id="nextBuildBtn" style="display:none;">Επόμενη ➜</button>
+    </main>
+
+    <!-- TAB 4: MATH UP TO 20 -->
+    <main class="card" id="tab-math" style="display:none;">
+      <h2 class="section-title">🔢 Χριστουγεννιάτικα Μαθηματικά</h2>
+      <p class="section-hint" id="mathPromptHint">Πάτα τα ζαχαρωτά για να μετρήσεις!</p>
+
+      <div class="math-visual" id="mathVisual"></div>
+      <div class="math-equation" id="mathEquation">6 + 7 = ?</div>
+      <div class="count-pill">Μέτρησες: <span id="tappedCount">0</span></div>
+
+      <div class="choices-grid" id="mathChoices"></div>
+      <div class="feedback-msg" id="mathFeedback"></div>
+      <button class="next-btn" id="nextMathBtn" style="display:none;">Επόμενο ➜</button>
+    </main>
+
+    <!-- TAB 5: SLEIGH & GIFTS MILESTONES -->
+    <main class="card" id="tab-gifts" style="display:none;">
+      <h2 class="section-title">🛷 Το Έλκηθρο του Άγιου Βασίλη</h2>
+      <div class="big-emoji">🎅🛷</div>
+      <p class="section-hint" id="giftsSummaryText">Έχεις ετοιμάσει 0 δώρα!</p>
+      <div class="milestones-grid" id="milestonesGrid"></div>
+    </main>
+  </div>
+
+  <!-- Name & Avatar Modal -->
+  <div class="modal-backdrop" id="nameModal">
+    <div class="modal-box">
+      <div style="font-size:2.4rem;">🎅</div>
+      <h3>Ποιο είναι το όνομά σου;</h3>
+      <input type="text" id="nameInput" placeholder="Γράψε το όνομά σου..." value="Αλεξία" />
+      <div class="avatar-grid" id="avatarGrid">
+        <button type="button" class="avatar-opt selected" data-av="👧">👧</button>
+        <button type="button" class="avatar-opt" data-av="🎅">🎅</button>
+        <button type="button" class="avatar-opt" data-av="🦌">🦌</button>
+        <button type="button" class="avatar-opt" data-av="⛄">⛄</button>
+        <button type="button" class="avatar-opt" data-av="🧝‍♀️">🧝‍♀️</button>
+        <button type="button" class="avatar-opt" data-av="🎄">🎄</button>
+        <button type="button" class="avatar-opt" data-av="🍬">🍬</button>
+      </div>
+      <button class="next-btn" id="saveNameBtn">✅ Εντάξει!</button>
+      <button class="pill-btn" id="closeNameBtn">✖ Άκυρο</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <h3>⚙️ Ρυθμίσεις Εργαστηρίου</h3>
+      <label style="font-weight:800; display:block; text-align:left;">Μέγιστος αριθμός στα μαθηματικά:</label>
+      <select id="maxNumberSelect">
+        <option value="10">Έως 10</option>
+        <option value="20" selected>Έως 20</option>
+      </select>
+
+      <label style="font-weight:800; display:block; text-align:left;">Πράξεις:</label>
+      <select id="mathModeSelect">
+        <option value="both" selected>Πρόσθεση (+) και Αφαίρεση (-)</option>
+        <option value="add">Μόνο Πρόσθεση (+)</option>
+      </select>
+
+      <label style="font-weight:800; display:block; text-align:left;">Ελληνική φωνή (el-GR):</label>
+      <select id="voiceSelect"></select>
+
+      <div style="margin-top:8px;">
+        <button class="pill-btn" id="testVoiceBtn">▶ Δοκιμή φωνής</button>
+        <button class="next-btn" id="saveSettingsBtn">Αποθήκευση ✓</button>
+        <button class="pill-btn" id="closeSettingsBtn">Άκυρο</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= STATE & STORAGE ================= */
+    const STORAGE_KEY = 'aleksia_xmas_workshop_v1';
+    let state = {
+      name: 'Αλεξία',
+      avatar: '👧',
+      gifts: 0,
+      soundOn: true,
+      maxNum: 20,
+      mathMode: 'both',
+      voiceURI: ''
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved) state = { ...state, ...saved };
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    /* ================= SNOWFLAKES GENERATOR ================= */
+    function initSnow() {
+      const container = document.getElementById('snowContainer');
+      const flakes = ['❄️', '❅', '❆', '•'];
+      for (let i = 0; i < 32; i++) {
+        const span = document.createElement('span');
+        span.className = 'snowflake';
+        span.textContent = flakes[i % flakes.length];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.fontSize = (0.75 + Math.random() * 1.1) + 'rem';
+        span.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+        span.style.animationDuration = (6 + Math.random() * 8) + 's';
+        span.style.animationDelay = (-Math.random() * 10) + 's';
+        container.appendChild(span);
+      }
+    }
+
+    /* ================= GREEK TTS (el-GR) & SOUND EFFECTS ================= */
+    let greekVoices = [];
+    const voiceSelect = document.getElementById('voiceSelect');
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      greekVoices = all.filter(v => v.lang && v.lang.toLowerCase().startsWith('el'));
+      voiceSelect.innerHTML = '';
+      if (greekVoices.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Αυτόματη (el-GR)';
+        voiceSelect.appendChild(opt);
+      } else {
+        greekVoices.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          opt.textContent = `${v.name} (${v.lang})`;
+          if (v.voiceURI === state.voiceURI) opt.selected = true;
+          voiceSelect.appendChild(opt);
+        });
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakGreek(text, rate = 0.9) {
+      if (!state.soundOn || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'el-GR';
+      utter.rate = rate;
+      utter.pitch = 1.08;
+      const chosen = greekVoices.find(v => v.voiceURI === state.voiceURI) || greekVoices[0];
+      if (chosen) utter.voice = chosen;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playChime(type = 'win') {
+      if (!state.soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const notes = type === 'win' ? [523.25, 659.25, 783.99, 1046.5] : [300, 240];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === 'win' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+          gain.gain.setValueAtTime(0.16, now + idx * 0.1);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.1);
+          osc.stop(now + idx * 0.1 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    /* ================= SLEIGH & GIFT REWARDS ================= */
+    const MILESTONES = [
+      { count: 5, icon: '🍬', title: 'Ζαχαρωτό Ξωτικό' },
+      { count: 10, icon: '🛷', title: 'Πρώτο Έλκηθρο!' },
+      { count: 20, icon: '🦌', title: 'Βοηθός του Ρούντολφ' },
+      { count: 35, icon: '🎄', title: 'Αστέρι του Δέντρου' },
+      { count: 50, icon: '🔔', title: 'Χρυσή Καμπάνα' },
+      { count: 75, icon: '⛄', title: 'Μαγικός Χιονάνθρωπος' },
+      { count: 100, icon: '🎅', title: 'Αρχηγός Εργαστηρίου!' }
+    ];
+
+    function updateHeaderAndSleigh() {
+      document.getElementById('playerNameLabel').textContent = state.name;
+      document.getElementById('playerAvatarBadge').textContent = state.avatar;
+      document.getElementById('giftCount').textContent = state.gifts;
+
+      const soundBtn = document.getElementById('toggleSoundBtn');
+      soundBtn.textContent = state.soundOn ? '🔊' : '🔇';
+      soundBtn.classList.toggle('active-sound', state.soundOn);
+
+      const inCurrentSleigh = state.gifts % 10 === 0 && state.gifts > 0 ? 10 : state.gifts % 10;
+      document.getElementById('sleighCounterText').textContent = `${inCurrentSleigh} / 10`;
+
+      const slotsWrap = document.getElementById('sleighSlots');
+      slotsWrap.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const div = document.createElement('div');
+        div.className = 'slot-box' + (i <= inCurrentSleigh ? ' filled' : '');
+        div.textContent = i <= inCurrentSleigh ? '🎁' : '•';
+        slotsWrap.appendChild(div);
+      }
+      const sleighDiv = document.createElement('div');
+      sleighDiv.className = 'slot-sleigh';
+      sleighDiv.textContent = '🛷';
+      slotsWrap.appendChild(sleighDiv);
+
+      document.getElementById('giftsSummaryText').textContent =
+        `Μπράβο ${state.name}! Έχεις ετοιμάσει ${state.gifts} δώρα για τον Άγιο Βασίλη!`;
+      const grid = document.getElementById('milestonesGrid');
+      grid.innerHTML = '';
+      MILESTONES.forEach(m => {
+        const unlocked = state.gifts >= m.count;
+        const card = document.createElement('div');
+        card.className = 'milestone-card' + (unlocked ? ' unlocked' : '');
+        card.innerHTML = `
+          <div style="font-size:2.2rem;">${m.icon}</div>
+          <div style="font-weight:900; margin:4px 0;">${m.title}</div>
+          <div style="font-weight:800; color:#8c1d1d;">${m.count} 🎁</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function awardGift(x = window.innerWidth / 2, y = window.innerHeight / 2) {
+      state.gifts += 1;
+      saveState();
+      updateHeaderAndSleigh();
+      playChime('win');
+
+      const flyer = document.createElement('div');
+      flyer.className = 'flying-gift';
+      flyer.textContent = '🎁';
+      flyer.style.left = x + 'px';
+      flyer.style.top = y + 'px';
+      document.body.appendChild(flyer);
+      setTimeout(() => flyer.remove(), 1150);
+
+      if (state.gifts % 10 === 0) {
+        setTimeout(() => {
+          speakGreek('Ζήτω! Το έλκηθρο γέμισε δώρα! Καλά Χριστούγεννα!');
+        }, 500);
+      }
+    }
+
+    /* ================= ACTIVITY 1: TRIGONA KALANTA ================= */
+    const TRIGONA_VERSES = [
+      {
+        lines: [
+          'Τρίγωνα, κάλαντα σκόρπισαν παντού,',
+          'κάθε σπίτι μια φωλιά του μικρού Χριστού.'
+        ],
+        blankLinePrefix: 'Τρίγωνα, κάλαντα μες στη',
+        blankLineSuffix: ',',
+        answer: 'γειτονιά',
+        options: ['γειτονιά', 'θάλασσα', 'βροχή'],
+        extraLine: 'ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά.',
+        fullSpeech: 'Τρίγωνα, κάλαντα σκόρπισαν παντού, κάθε σπίτι μια φωλιά του μικρού Χριστού. Τρίγωνα, κάλαντα μες στη γειτονιά, ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά.'
+      },
+      {
+        lines: [
+          'Άστρο φωτεινό θα βγει γιορτινό,',
+          'μήνυμα να φέρει από τον ουρανό,'
+        ],
+        blankLinePrefix: 'πως ένας Θεός τόσο',
+        blankLineSuffix: '',
+        answer: 'ταπεινός',
+        options: ['ταπεινός', 'δυνατός', 'ψηλός'],
+        extraLine: 'της αγάπης ήρθε να φέρει τ’ άγιο φως.',
+        fullSpeech: 'Άστρο φωτεινό θα βγει γιορτινό, μήνυμα να φέρει από τον ουρανό, πως ένας Θεός τόσο ταπεινός της αγάπης ήρθε να φέρει το άγιο φως.'
+      },
+      {
+        lines: [
+          'Τρίγωνα, κάλαντα στο μικρό χωριό',
+          'και χτυπά Χριστούγεννα το καμπαναριό.'
+        ],
+        blankLinePrefix: 'Τρίγωνα, κάλαντα μες στη',
+        blankLineSuffix: ',',
+        answer: 'γειτονιά',
+        options: ['γειτονιά', 'πλατεία', 'αυλή'],
+        extraLine: 'ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά.',
+        fullSpeech: 'Τρίγωνα, κάλαντα στο μικρό χωριό και χτυπά Χριστούγεννα το καμπαναριό. Τρίγωνα, κάλαντα μες στη γειτονιά, ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά.'
+      },
+      {
+        lines: [
+          'Τρέχουν παιδιά μέσα στο χιονιά,',
+          'ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά,'
+        ],
+        blankLinePrefix: 'μες στη σιγαλιά ανοίγει η',
+        blankLineSuffix: '',
+        answer: 'αγκαλιά',
+        options: ['αγκαλιά', 'πόρτα', 'καρδιά'],
+        extraLine: 'κι έκανε η αγάπη στην καρδιά φωλιά.',
+        fullSpeech: 'Τρέχουν παιδιά μέσα στο χιονιά, ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά, μες στη σιγαλιά ανοίγει η αγκαλιά κι έκανε η αγάπη στην καρδιά φωλιά.'
+      },
+      {
+        lines: [
+          'Τρίγωνα, κάλαντα, κέφι και χαρά,',
+          'ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά.'
+        ],
+        blankLinePrefix: 'Τρίγωνα, κάλαντα, χρόνια σας',
+        blankLineSuffix: ',',
+        answer: 'πολλά',
+        options: ['πολλά', 'καλά', 'γλυκά'],
+        extraLine: 'ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά.',
+        fullSpeech: 'Τρίγωνα, κάλαντα, κέφι και χαρά, ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά. Τρίγωνα, κάλαντα, χρόνια σας πολλά, ήρθαν τα Χριστούγεννα κι η Πρωτοχρονιά.'
+      }
+    ];
+
+    let carolIdx = 0;
+    let carolSolved = false;
+
+    function renderCarol() {
+      carolSolved = false;
+      const v = TRIGONA_VERSES[carolIdx];
+      document.getElementById('verseBadge').textContent = `Στροφή ${carolIdx + 1} από ${TRIGONA_VERSES.length}`;
+
+      const box = document.getElementById('carolBox');
+      box.innerHTML = `
+        <div class="carol-line">${v.lines[0]}</div>
+        <div class="carol-line">${v.lines[1]}</div>
+        <div class="carol-line">${v.blankLinePrefix} <span class="blank-slot" id="carolBlank">...</span>${v.blankLineSuffix}</div>
+        <div class="carol-line">${v.extraLine}</div>
+      `;
+
+      const choicesEl = document.getElementById('carolChoices');
+      choicesEl.innerHTML = '';
+      document.getElementById('carolFeedback').textContent = '';
+      document.getElementById('nextCarolBtn').style.display = 'none';
+
+      const shuffled = [...v.options].sort(() => Math.random() - 0.5);
+      shuffled.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = opt;
+        btn.onclick = (e) => {
+          if (carolSolved) return;
+          if (opt === v.answer) {
+            carolSolved = true;
+            btn.classList.add('correct');
+            document.getElementById('carolBlank').textContent = opt;
+            document.getElementById('carolFeedback').textContent = '🎉 Μπράβο! Έβαλες ένα δώρο στο έλκηθρο!';
+            document.getElementById('nextCarolBtn').style.display = 'inline-block';
+            awardGift(e.clientX, e.clientY);
+            setTimeout(() => speakGreek(v.fullSpeech, 0.9), 350);
+          } else {
+            btn.classList.add('wrong');
+            playChime('wrong');
+            speakGreek('Δοκίμασε ξανά!');
+            setTimeout(() => btn.classList.remove('wrong'), 500);
+          }
+        };
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    document.getElementById('speakCarolBtn').onclick = () => {
+      const v = TRIGONA_VERSES[carolIdx];
+      speakGreek(v.fullSpeech, 0.88);
+    };
+
+    document.getElementById('nextCarolBtn').onclick = () => {
+      carolIdx = (carolIdx + 1) % TRIGONA_VERSES.length;
+      renderCarol();
+    };
+
+    /* ================= CHRISTMAS VOCABULARY ================= */
+    const XMAS_WORDS = [
+      { word: 'έλατο', emoji: '🎄' },
+      { word: 'αστέρι', emoji: '⭐' },
+      { word: 'δώρο', emoji: '🎁' },
+      { word: 'χιόνι', emoji: '❄️' },
+      { word: 'καμπάνα', emoji: '🔔' },
+      { word: 'τάρανδος', emoji: '🦌' },
+      { word: 'έλκηθρο', emoji: '🛷' },
+      { word: 'ζαχαρωτό', emoji: '🍬' },
+      { word: 'κερί', emoji: '🕯️' },
+      { word: 'κάλτσα', emoji: '🧦' },
+      { word: 'χιονάνθρωπος', emoji: '⛄' },
+      { word: 'αγγελάκι', emoji: '👼' },
+{ word: 'φάτνη', emoji: '🛖' },
+      { word: 'μωρό', emoji: '👶' },
+      { word: 'βασιλιάς', emoji: '🤴' },
+      { word: 'στέμμα', emoji: '👑' },
+      { word: 'τρίγωνο', emoji: '📐' },
+      { word: 'κάλαντα', emoji: '🎶' },
+      { word: 'ξωτικό', emoji: '🧝' },
+      { word: 'μπάλα', emoji: '🔴' },
+      { word: 'φιόγκος', emoji: '🎀' },
+      { word: 'στεφάνι', emoji: '🌿' },
+      { word: 'γάντια', emoji: '🧤' },
+      { word: 'κασκόλ', emoji: '🧣' },
+      { word: 'σκούφος', emoji: '🎅' },
+      { word: 'τζάκι', emoji: '🔥' },
+      { word: 'καμινάδα', emoji: '🏠' },
+      { word: 'μπισκότο', emoji: '🍪' },
+      { word: 'γάλα', emoji: '🥛' },
+      { word: 'μέλι', emoji: '🍯' },
+      { word: 'καρύδι', emoji: '🌰' },
+      { word: 'γλυκό', emoji: '🧁' },
+      { word: 'γιορτή', emoji: '🎉' },
+      { word: 'ευχή', emoji: '💌' },
+      { word: 'κάρτα', emoji: '✉️' },
+      { word: 'παιχνίδι', emoji: '🧸' },
+      { word: 'τρένο', emoji: '🚂' },
+      { word: 'κουδούνι', emoji: '🛎️' },
+      { word: 'παγωνιά', emoji: '🥶' },
+      { word: 'χειμώνας', emoji: '🌨️' },
+      { word: 'φως', emoji: '✨' },
+      { word: 'αγάπη', emoji: '❤️' },
+      { word: 'μελομακάρονο', emoji: '🍪' },
+      { word: 'κουραμπιές', emoji: '⚪' },
+      { word: 'βασιλόπιτα', emoji: '🎂' },
+      { word: 'καρυοθραύστης', emoji: '💂' },
+      { word: 'Χριστούγεννα', emoji: '🎄' }
+    ];
+
+    /* ================= ACTIVITY 2: PICTURE-WORD READING ================= */
+    let currentReadWord = null;
+    let readSolved = false;
+
+    function renderReading() {
+      readSolved = false;
+      currentReadWord = XMAS_WORDS[Math.floor(Math.random() * XMAS_WORDS.length)];
+      document.getElementById('readEmoji').textContent = currentReadWord.emoji;
+      document.getElementById('readFeedback').textContent = '';
+      document.getElementById('nextReadBtn').style.display = 'none';
+
+      const distractors = XMAS_WORDS
+        .filter(w => w.word !== currentReadWord.word)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 2);
+
+      const options = [currentReadWord, ...distractors].sort(() => Math.random() - 0.5);
+      const container = document.getElementById('readChoices');
+      container.innerHTML = '';
+
+      options.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = item.word;
+        btn.onclick = (e) => {
+          if (readSolved) return;
+          if (item.word === currentReadWord.word) {
+            readSolved = true;
+            btn.classList.add('correct');
+            document.getElementById('readFeedback').textContent = `🌟 Τέλεια! Είναι «${item.word}»!`;
+            document.getElementById('nextReadBtn').style.display = 'inline-block';
+            awardGift(e.clientX, e.clientY);
+            setTimeout(() => speakGreek(item.word), 300);
+          } else {
+            btn.classList.add('wrong');
+            playChime('wrong');
+            speakGreek(item.word);
+            setTimeout(() => btn.classList.remove('wrong'), 500);
+          }
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    document.getElementById('speakWordBtn').onclick = () => {
+      if (currentReadWord) speakGreek(currentReadWord.word);
+    };
+    document.getElementById('nextReadBtn').onclick = renderReading;
+
+    /* ================= ACTIVITY 3: WORD BUILDER ================= */
+    const BUILD_WORDS = XMAS_WORDS.filter(w => w.word.length <= 8);
+    let currentBuild = null;
+    let builtLetters = [];
+    let tileButtons = [];
+
+    function renderBuilder() {
+      currentBuild = BUILD_WORDS[Math.floor(Math.random() * BUILD_WORDS.length)];
+      builtLetters = [];
+      tileButtons = [];
+
+      document.getElementById('buildEmoji').textContent = currentBuild.emoji;
+      document.getElementById('buildFeedback').textContent = '';
+      document.getElementById('nextBuildBtn').style.display = 'none';
+
+      const slotsEl = document.getElementById('wordSlots');
+      slotsEl.innerHTML = '';
+      for (let i = 0; i < currentBuild.word.length; i++) {
+        const s = document.createElement('div');
+        s.className = 'letter-slot';
+        slotsEl.appendChild(s);
+      }
+
+      const bankEl = document.getElementById('letterBank');
+      bankEl.innerHTML = '';
+      const chars = currentBuild.word.split('').sort(() => Math.random() - 0.5);
+
+      chars.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.className = 'letter-tile';
+        btn.textContent = ch;
+        btn.onclick = (e) => {
+          if (builtLetters.length >= currentBuild.word.length) return;
+          btn.disabled = true;
+          builtLetters.push({ char: ch, btn });
+          updateBuilderSlots(e.clientX, e.clientY);
+        };
+        bankEl.appendChild(btn);
+        tileButtons.push(btn);
+      });
+    }
+
+    function updateBuilderSlots(x, y) {
+      const slots = document.querySelectorAll('#wordSlots .letter-slot');
+      slots.forEach((slot, idx) => {
+        if (builtLetters[idx]) {
+          slot.textContent = builtLetters[idx].char;
+          slot.classList.add('filled');
+        } else {
+          slot.textContent = '';
+          slot.classList.remove('filled');
+        }
+      });
+
+      if (builtLetters.length === currentBuild.word.length) {
+        const formed = builtLetters.map(x => x.char).join('');
+        if (formed === currentBuild.word) {
+          document.getElementById('buildFeedback').textContent = `🎉 Μπράβο! Έγραψες «${currentBuild.word}»!`;
+          document.getElementById('nextBuildBtn').style.display = 'inline-block';
+          awardGift(x, y);
+          setTimeout(() => speakGreek(currentBuild.word), 300);
+        } else {
+          playChime('wrong');
+          document.getElementById('buildFeedback').textContent = '❌ Κάτι μπερδεύτηκε! Πάτα «Σβήσε» και ξαναπροσπάθησε.';
+          speakGreek('Δοκίμασε ξανά!');
+        }
+      }
+    }
+
+    document.getElementById('clearBuildBtn').onclick = () => {
+      builtLetters.forEach(item => { item.btn.disabled = false; });
+      builtLetters = [];
+      document.getElementById('buildFeedback').textContent = '';
+      updateBuilderSlots();
+    };
+
+    document.getElementById('speakBuildBtn').onclick = () => {
+      if (currentBuild) speakGreek(currentBuild.word);
+    };
+    document.getElementById('nextBuildBtn').onclick = renderBuilder;
+
+    /* ================= ACTIVITY 4: MATH UP TO 20 ================= */
+    const MATH_ICONS = ['🍬', '🔴', '🟢', '🎁', '⭐'];
+    let mathAnswer = 0;
+    let mathSolved = false;
+    let tappedCounter = 0;
+
+    function renderMath() {
+      mathSolved = false;
+      tappedCounter = 0;
+      document.getElementById('tappedCount').textContent = '0';
+      document.getElementById('mathFeedback').textContent = '';
+      document.getElementById('nextMathBtn').style.display = 'none';
+
+      const max = Number(state.maxNum) || 20;
+      const isSub = state.mathMode === 'both' && Math.random() < 0.4;
+      const icon = MATH_ICONS[Math.floor(Math.random() * MATH_ICONS.length)];
+      const visualEl = document.getElementById('mathVisual');
+      visualEl.innerHTML = '';
+
+      let a, b, opSymbol;
+
+      if (!isSub) {
+        opSymbol = '+';
+        mathAnswer = Math.floor(Math.random() * (max - 2)) + 3;
+        a = Math.floor(Math.random() * (mathAnswer - 1)) + 1;
+        b = mathAnswer - a;
+        document.getElementById('mathPromptHint').textContent = 'Πόσα είναι όλα μαζί; Πάτα τα για να μετρήσεις!';
+
+        const g1 = document.createElement('div');
+        g1.className = 'math-group';
+        for (let i = 0; i < a; i++) g1.appendChild(createCountItem(icon));
+
+        const op = document.createElement('div');
+        op.className = 'math-op';
+        op.textContent = '➕';
+
+        const g2 = document.createElement('div');
+        g2.className = 'math-group';
+        for (let i = 0; i < b; i++) g2.appendChild(createCountItem(icon));
+
+        visualEl.append(g1, op, g2);
+      } else {
+        opSymbol = '-';
+        a = Math.floor(Math.random() * (max - 3)) + 4;
+        b = Math.floor(Math.random() * (a - 1)) + 1;
+        mathAnswer = a - b;
+        document.getElementById('mathPromptHint').textContent = `Είχαμε ${a} και δώσαμε ${b}. Πόσα έμειναν;`;
+
+        const g1 = document.createElement('div');
+        g1.className = 'math-group';
+        g1.style.maxWidth = '420px';
+        for (let i = 0; i < a; i++) {
+          const item = createCountItem(icon);
+          if (i >= a - b) item.classList.add('crossed');
+          g1.appendChild(item);
+        }
+        visualEl.appendChild(g1);
+      }
+
+      document.getElementById('mathEquation').textContent = `${a} ${opSymbol} ${b} = ?`;
+
+      const choicesSet = new Set([mathAnswer]);
+      while (choicesSet.size < 3) {
+        const delta = Math.floor(Math.random() * 5) - 2;
+        const candidate = mathAnswer + delta;
+        if (candidate >= 0 && candidate <= max + 2) choicesSet.add(candidate);
+      }
+
+      const choicesEl = document.getElementById('mathChoices');
+      choicesEl.innerHTML = '';
+      [...choicesSet].sort(() => Math.random() - 0.5).forEach(num => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn';
+        btn.textContent = num;
+        btn.onclick = (e) => {
+          if (mathSolved) return;
+          if (num === mathAnswer) {
+            mathSolved = true;
+            btn.classList.add('correct');
+            document.getElementById('mathEquation').textContent = `${a} ${opSymbol} ${b} = ${mathAnswer}`;
+            document.getElementById('mathFeedback').textContent = `🎅 Σωστά! ${mathAnswer}! Ένα ακόμα δώρο στο έλκηθρο!`;
+            document.getElementById('nextMathBtn').style.display = 'inline-block';
+            awardGift(e.clientX, e.clientY);
+            setTimeout(() => speakGreek(`Μπράβο! ${mathAnswer}`), 300);
+          } else {
+            btn.classList.add('wrong');
+            playChime('wrong');
+            speakGreek('Μέτρα τα ξανά!');
+            setTimeout(() => btn.classList.remove('wrong'), 500);
+          }
+        };
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function createCountItem(icon) {
+      const span = document.createElement('span');
+      span.className = 'count-item';
+      span.textContent = icon;
+      span.onclick = () => {
+        if (!span.classList.contains('counted')) {
+          span.classList.add('counted');
+          tappedCounter += 1;
+          document.getElementById('tappedCount').textContent = tappedCounter;
+          speakGreek(String(tappedCounter), 1.15);
+        }
+      };
+      return span;
+    }
+
+    document.getElementById('nextMathBtn').onclick = renderMath;
+
+    /* ================= TABS & MODALS WIRING ================= */
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.tab;
+        ['kalanta', 'reading', 'builder', 'math', 'gifts'].forEach(id => {
+          document.getElementById('tab-' + id).style.display = id === target ? 'block' : 'none';
+        });
+      };
+    });
+
+    document.getElementById('toggleSoundBtn').onclick = () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      updateHeaderAndSleigh();
+      if (state.soundOn) speakGreek('Ο ήχος άνοιξε!');
+    };
+
+    // Name Modal
+    const nameModal = document.getElementById('nameModal');
+    document.getElementById('openNameBtn').onclick = () => {
+      document.getElementById('nameInput').value = state.name;
+      nameModal.classList.add('open');
+    };
+    document.getElementById('closeNameBtn').onclick = () => nameModal.classList.remove('open');
+
+    document.querySelectorAll('.avatar-opt').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.avatar-opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.avatar = btn.dataset.av;
+      };
+    });
+
+    document.getElementById('saveNameBtn').onclick = () => {
+      const val = document.getElementById('nameInput').value.trim();
+      if (val) state.name = val;
+      saveState();
+      updateHeaderAndSleigh();
+      nameModal.classList.remove('open');
+      speakGreek(`Καλά Χριστούγεννα ${state.name}!`);
+    };
+
+    // Settings Modal
+    const settingsModal = document.getElementById('settingsModal');
+    document.getElementById('openSettingsBtn').onclick = () => {
+      document.getElementById('maxNumberSelect').value = String(state.maxNum);
+      document.getElementById('mathModeSelect').value = state.mathMode;
+      loadVoices();
+      settingsModal.classList.add('open');
+    };
+    document.getElementById('closeSettingsBtn').onclick = () => settingsModal.classList.remove('open');
+
+    document.getElementById('testVoiceBtn').onclick = () => {
+      state.voiceURI = voiceSelect.value;
+      speakGreek('Τρίγωνα, κάλαντα σκόρπισαν παντού, κάθε σπίτι μια φωλιά του μικρού Χριστού!');
+    };
+
+    document.getElementById('saveSettingsBtn').onclick = () => {
+      state.maxNum = Number(document.getElementById('maxNumberSelect').value);
+      state.mathMode = document.getElementById('mathModeSelect').value;
+      state.voiceURI = voiceSelect.value;
+      saveState();
+      settingsModal.classList.remove('open');
+      renderMath();
+    };
+
+    /* ================= INIT ================= */
+    initSnow();
+    updateHeaderAndSleigh();
+    renderCarol();
+    renderReading();
+    renderBuilder();
+    renderMath();
+  </script>
+</body>
+</html>
