@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎄 Το Δικό σου Χριστουγεννιάτικο Παραμύθι | Το Βασίλειο της Αλεξίας</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #c62828;
+      --red-dark: #8e1c1c;
+      --green: #1b5e20;
+      --green-light: #2e7d32;
+      --gold: #d4af37;
+      --gold-soft: #fdebd0;
+      --cream: #fffaf2;
+      --bg: #fdf6ec;
+      --text: #2b2b2b;
+      --muted: #5d4037;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #fff5e8 0%, #fdf6ec 45%, #f4efe6 100%);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    
+    .garland {
+      text-align: center;
+      font-size: 1.35rem;
+      letter-spacing: 0.35rem;
+      padding: 10px 8px 4px;
+      user-select: none;
+    }
+
+    
+    .top-bar {
+      max-width: 960px;
+      margin: 8px auto 0;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: #ffffff;
+      color: var(--red-dark);
+      border: 2px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-pill.audio {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    
+    .hero {
+      max-width: 780px;
+      margin: 18px auto 26px;
+      padding: 0 18px;
+      text-align: center;
+    }
+
+    .hero-emoji {
+      font-size: 2.6rem;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.55rem);
+      color: var(--red-dark);
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin: 0 auto 20px;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    
+    .story-launcher {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      padding: 28px 24px;
+      background: var(--cream);
+      border: 3px solid var(--gold);
+      border-radius: 26px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(142, 28, 28, 0.08);
+    }
+
+    .story-btn {
+      padding: 13px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .story-btn:hover { transform: scale(1.03); }
+    .btn-primary { background: var(--red); color: #fff; box-shadow: 0 4px 12px rgba(198, 40, 40, 0.25); }
+    .btn-speak   { background: var(--green); color: #fff; }
+    .btn-stop    { background: #616161; color: #fff; }
+    .btn-ghost   { background: #ece2d0; color: #3e2723; }
+
+    
+    .story-illustration {
+      margin: 22px auto;
+      text-align: center;
+    }
+
+    .story-illustration img {
+      max-width: 100%;
+      width: 520px;
+      height: auto;
+      border-radius: 20px;
+      border: 3px solid var(--gold);
+      background: #fdf3e1;
+      display: inline-block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      min-height: 220px;
+      object-fit: cover;
+    }
+
+    .story-illustration figcaption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    
+    #storyOutput {
+      max-width: 780px;
+      margin: 0 auto 36px;
+      padding: 32px 26px;
+      background: #ffffff;
+      border-radius: 26px;
+      border: 3px dashed var(--red);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+      line-height: 1.85;
+      font-size: 1.16rem;
+      display: none;
+    }
+
+    #storyOutput p {
+      margin: 0 0 16px;
+    }
+
+    #storyOutput p:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-name {
+      color: var(--red-dark);
+      font-weight: 700;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    
+    .footer-return {
+      max-width: 720px;
+      margin: 28px auto 18px;
+      padding: 0 18px;
+      text-align: center;
+    }
+
+    .footer-return p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .footer-garland {
+      text-align: center;
+      font-size: 1.35rem;
+      letter-spacing: 0.35rem;
+      padding: 18px 8px 26px;
+      user-select: none;
+    }
+
+    
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--cream);
+      border: 3px solid var(--red);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-step-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--red-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .modal-question {
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--red-dark);
+      margin: 8px 0 16px;
+    }
+
+    .modal-input, .modal-select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      border: 2px solid #e0c9a6;
+      border-radius: 14px;
+      background: #fff;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .choice-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .choice-btn {
+      flex: 1;
+      padding: 14px 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid #e0c9a6;
+      border-radius: 14px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .choice-btn.selected {
+      border-color: var(--red);
+      background: #ffebee;
+      color: var(--red-dark);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .story-launcher, #storyOutput { padding: 22px 16px; }
+      .nav-pill { padding: 8px 14px; font-size: 0.9rem; }
+    }
+    .btn-print   { background: var(--gold); color: #3e2723; }
+
+    
+    .print-header-art {
+      display: none;
+    }
+
+    
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #b81d24 0%, #165b33 52%, #0f3d24 100%) fixed;
+      color: #2b2129;
+      overflow-x: hidden;
+    }
+    button, input, select { font-family: inherit; }
+    .garland, .top-bar, .hero, main, .footer-garland { position: relative; z-index: 2; }
+
+    .snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .snowflake {
+      position: absolute; top: -40px; color: #fff; user-select: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255,255,255,0.7);
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-40px) translateX(0) rotate(0deg); }
+      50%  { transform: translateY(50vh) translateX(18px) rotate(180deg); }
+      100% { transform: translateY(105vh) translateX(-12px) rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) { .snow-container { display: none; } }
+
+    .nav-pill { background: rgba(255,255,255,0.94); color: #2b2129; border: none; font-weight: 800; box-shadow: 0 4px 0 #e6ccb2; }
+    .nav-pill.audio { background: #d8f3dc; color: #2b2129; box-shadow: 0 4px 0 #95d5b2; }
+
+    .hero, .story-launcher, #storyOutput, .footer-return {
+      background: rgba(255,255,255,0.94);
+      border: 3px solid #ffd166;
+      border-radius: 26px;
+      box-shadow: 0 10px 28px rgba(120,20,30,0.16);
+    }
+    .hero { max-width: 720px; padding: 24px 22px 8px; }
+    .hero h1 { color: #d62828; font-weight: 900; text-shadow: 0 2px 0 #ffe5ec; }
+    .hero p { color: #1b6b3a; font-weight: 800; }
+    .story-launcher, #storyOutput, .hero, .footer-return { width: calc(100% - 32px); }
+    #storyOutput { border-color: #f4a226; }
+    .footer-return { padding: 6px 18px 20px; }
+    .footer-return p { font-weight: 800; color: #6c5b66; }
+    .footer-return .nav-pill { background: linear-gradient(135deg, #7b2cbf, #9d4edd); color: #fff; box-shadow: 0 5px 0 #5a189a; }
+    .story-btn { border-radius: 999px; font-weight: 800; }
+
+    .print-footer-note, .print-snow, .print-bottom-art { display: none; }
+
+    
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+      html, body { margin: 0 !important; padding: 0 !important; min-height: 0 !important; width: 210mm; }
+      body { background: #fff !important; }
+
+      .garland, .top-bar, .hero, .story-launcher, .btn-row, .footer-return,
+      .footer-garland, .modal-backdrop, .snow-container, #storyText .story-illustration {
+        display: none !important;
+      }
+
+      
+      main {
+        display: block; width: 210mm; height: 296mm; padding: 7mm; overflow: hidden;
+        background: linear-gradient(160deg, #b81d24 0%, #165b33 52%, #0f3d24 100%);
+      }
+
+      #storyOutput {
+        display: flex !important; flex-direction: column;
+        position: relative;
+        width: 100% !important; max-width: none !important; height: 100% !important;
+        margin: 0 !important; padding: 5mm 7mm 3mm !important;
+        background: #fff !important;
+        border: 1mm solid #ffd166 !important; border-radius: 6mm !important;
+        box-shadow: none !important;
+      }
+
+      .print-snow { display: block; position: absolute; color: #fff; font-size: 13pt; line-height: 1; }
+
+      .print-header-art { display: block !important; text-align: center; }
+      .print-header-art img {
+        display: block; margin: 0 auto; width: 120mm; height: auto;
+        border-radius: 4mm; border: 0.8mm solid #ffd166;
+      }
+      .print-header-art h2 { font-size: 17pt; font-weight: 900; color: #d62828; margin: 2.5mm 0 0; line-height: 1.2; }
+      .print-divider { color: #1b6b3a; font-size: 9pt; letter-spacing: 0.4em; margin: 1mm 0 2.5mm; }
+
+      #storyText { column-count: 2; column-gap: 6mm; column-rule: 0.3mm solid #f4a226; }
+      #storyText p {
+        font-weight: 600; font-size: 7.8pt; line-height: 1.27;
+        margin: 0 0 1mm !important; color: #2b2129; text-align: left;
+        orphans: 2; widows: 2;
+      }
+      .highlight-name { color: #d62828 !important; font-weight: 900 !important; }
+
+.print-wish {
+        font-family: 'Bad Script', cursive, serif;
+        font-size: 30pt;
+        font-weight: 700;
+        color: #c62828;
+        margin: 0;
+        line-height: 1.25;
+        text-shadow: 0.5px 0.5px 0 #ffd166, 1.5px 1.5px 0 rgba(212, 175, 55, 0.55);
+        letter-spacing: 0.04em;
+      }
+      .print-wish-flourish {
+        color: #d4af37;
+        font-size: 13pt;
+        letter-spacing: 0.45em;
+        margin-top: 1mm;
+      }
+
+      .print-footer-note {
+        display: block !important; margin-top: auto; padding-top: 1.5mm;
+        text-align: center; font-size: 8.5pt; font-weight: 800; color: #1b6b3a;
+        border-top: 0.3mm solid #f4a226;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-container" id="snowContainer" aria-hidden="true"></div>
+
+  <div class="garland">🍬 🔴 🟢 🍬 🟡 🎄 🔴 🟢 🍬</div>
+
+  <nav class="top-bar">
+    <a class="nav-pill" href="https://aleksiaskingdom.com/christmasindex.html">🏰 Χριστουγεννιάτικο Βασίλειο</a>
+    <button type="button" class="nav-pill audio" onclick="speakText('Καλά Χριστούγεννα και Χρόνια Πολλά από την Αλεξία! Σου εύχομαι υγεία, χαρά και πολλή μαγεία!')">🔊 Άκουσε ευχή</button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-emoji">📖🎅🎄✨</div>
+    <h1>Το Δικό σου Χριστουγεννιάτικο Παραμύθι</h1>
+    <p>✨ Μια μαγική ιστορία καλοσύνης, σεβασμού και ειρήνης, φτιαγμένη ειδικά για σένα! ✨</p>
+  </header>
+
+  <main>
+    <section class="story-launcher">
+      <figure class="story-illustration" style="margin-top:0;">
+        <img src="Christmasstoryicon1.gif" alt="Χριστουγεννιάτικη εισαγωγή του παραμυθιού">
+      </figure>
+      <p style="font-size:1.08rem; color:#4e342e; margin: 12px 0 20px;">
+        Απάντησε σε λίγες σύντομες ερωτήσεις και άκουσε το παραμύθι σου να ζωντανεύει!
+      </p>
+      <button class="story-btn btn-primary" onclick="openWizard()">✨ Ξεκίνα το Παραμύθι!</button>
+    </section>
+
+    <article id="storyOutput">
+      <span class="print-snow" aria-hidden="true" style="top:-6mm;left:-5.5mm">❄</span>
+      <span class="print-snow" aria-hidden="true" style="top:-6mm;right:-5.5mm">❄</span>
+      <span class="print-snow" aria-hidden="true" style="bottom:-6mm;left:-5.5mm">❄</span>
+      <span class="print-snow" aria-hidden="true" style="bottom:-6mm;right:-5.5mm">❄</span>
+      <span class="print-snow" aria-hidden="true" style="top:50%;left:-6.5mm">❄</span>
+      <span class="print-snow" aria-hidden="true" style="top:50%;right:-6.5mm">❄</span>
+      <div class="btn-row" style="margin-top:0; margin-bottom:20px;">
+        <button class="story-btn btn-speak" onclick="readStory()">🔊 Άκουσε το Παραμύθι</button>
+        <button class="story-btn btn-stop" onclick="stopSpeech()">⏹️ Σταμάτα</button>
+        <button class="story-btn btn-ghost" onclick="openWizard()">🔄 Άλλο Παραμύθι</button>
+      </div>
+
+      <div class="print-header-art">
+        <img src="christmasstorybanner.jpeg" alt="Το έλκηθρο του Άγιου Βασίλη">
+        <h2>Το Δικό σου Χριστουγεννιάτικο Παραμύθι</h2>
+        <div class="print-divider">✦ 🎄 ✦</div>
+      </div>
+
+      <div id="storyText"></div>
+
+      <div class="print-footer-note">✨ Το Βασίλειο της Αλεξίας — aleksiaskingdom.com ✨</div>
+
+      <div class="btn-row">
+        <button class="story-btn btn-speak" onclick="readStory()">🔊 Άκουσε ξανά</button>
+        <button class="story-btn btn-stop" onclick="stopSpeech()">⏹️ Σταμάτα</button>
+        <button class="story-btn btn-print" onclick="printStory()">🖨️ Εκτύπωση Παραμυθιού</button>
+        <button class="story-btn btn-ghost" onclick="openWizard()">🔄 Φτιάξε νέο παραμύθι</button>
+      </div>
+    </article>
+
+    <div class="footer-return">
+      <p>Θέλεις να επιστρέψεις στην αρχική σελίδα με όλα τα χριστουγεννιάτικα παιχνίδια;</p>
+      <a class="nav-pill" href="https://aleksiaskingdom.com/christmasindex.html">🦄 Πίσω στο Χριστουγεννιάτικο Βασίλειο 🎄</a>
+    </div>
+  </main>
+
+  <div class="footer-garland">❄️ 🍬 🔴 🎄 🟢 🍬 ❄️</div>
+
+  <div class="modal-backdrop" id="wizardModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-step-badge" id="stepBadge">Βήμα 1 από 4</div>
+      <div class="modal-question" id="stepQuestion">Είσαι αγόρι ή κορίτσι;</div>
+
+      <div id="stepBody"></div>
+
+      <div style="margin-bottom: 14px;">
+        <button type="button" class="story-btn btn-ghost" style="padding:8px 14px; font-size:0.9rem;" onclick="speakCurrentStep()">
+          🔊 Άκουσε ξανά την ερώτηση
+        </button>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="story-btn btn-ghost" id="prevBtn" onclick="prevStep()">← Πίσω</button>
+        <button type="button" class="story-btn btn-primary" id="nextBtn" onclick="nextStep()">Επόμενο →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      step: 0,
+      childName: "",
+      childGender: "girl",
+      helperType: "ο μικρός τάρανδος",
+      helperName: "Ρούντι",
+      magicItem: "ένα χρυσό αστέρι που τραγουδούσε"
+    };
+
+    let currentPlainText = "";
+    let currentParagraphs = [];
+    let speechQueue = [];
+    let isReading = false;
+    let pauseTimer = null;
+
+    const steps = [
+      {
+        question: "Είσαι αγόρι ή κορίτσι;",
+        speak: "Είσαι αγόρι ή κορίτσι;",
+        render: () => `
+          <div class="choice-row">
+            <button type="button" class="choice-btn ${state.childGender === 'girl' ? 'selected' : ''}" onclick="setGender('girl')">👧 Κορίτσι</button>
+            <button type="button" class="choice-btn ${state.childGender === 'boy' ? 'selected' : ''}" onclick="setGender('boy')">👦 Αγόρι</button>
+          </div>
+        `
+      },
+      {
+        question: "Πώς σε λένε;",
+        speak: "Πώς σε λένε; Γράψε το όνομά σου με ελληνικά γράμματα και σωστό τόνο!",
+        render: () => `
+          <p style="font-size:0.95rem; color:#5d4037; margin:0 0 12px;">Γράψε το όνομά σου με ελληνικά γράμματα και σωστό τόνο, για να ακούγεται σωστά!</p>
+          <input class="modal-input" id="inpChildName" type="text" maxlength="30" placeholder="π.χ. Πέτρος ή Αλεξία" value="${escapeAttr(state.childName)}">
+        `,
+        save: () => {
+          state.childName = (document.getElementById("inpChildName").value || "").trim();
+        }
+      },
+      {
+        question: "Ποιος θα είναι ο βοηθός σου και πώς θα τον λένε;",
+        speak: "Διάλεξε τον βοηθό σου και γράψε πώς θα τον λένε!",
+        render: () => `
+          <select class="modal-select" id="inpHelperType">
+            <option value="ο μικρός τάρανδος" ${state.helperType.includes('τάρανδος') ? 'selected' : ''}>🦌 Μικρός τάρανδος</option>
+            <option value="το χαρούμενο ξωτικό" ${state.helperType.includes('ξωτικό') ? 'selected' : ''}>🧝‍♀️ Χαρούμενο ξωτικό (κορίτσι)</option>
+            <option value="ο λευκός αρκούδος" ${state.helperType.includes('αρκούδος') ? 'selected' : ''}>🐻‍❄️ Λευκός αρκούδος</option>
+          </select>
+          <input class="modal-input" id="inpHelperName" type="text" maxlength="25" placeholder="Όνομα βοηθού (π.χ. Ρούντι)" value="${escapeAttr(state.helperName)}">
+        `,
+        save: () => {
+          state.helperType = document.getElementById("inpHelperType").value;
+          state.helperName = (document.getElementById("inpHelperName").value || "").trim() || "Ρούντι";
+        }
+      },
+      {
+        question: "Τι μαγικό βρήκες στο χιόνι;",
+        speak: "Τελευταία ερώτηση! Τι μαγικό βρήκες μέσα στο χιόνι;",
+        render: () => `
+          <select class="modal-select" id="inpMagicItem">
+            <option value="ένα χρυσό αστέρι που τραγουδούσε" ${state.magicItem.includes('αστέρι') ? 'selected' : ''}>⭐ Ένα χρυσό αστέρι που τραγουδούσε</option>
+            <option value="ένα ασημένιο κουδουνάκι" ${state.magicItem.includes('κουδουνάκι') ? 'selected' : ''}>🔔 Ένα ασημένιο κουδουνάκι</option>
+            <option value="ένα κουτί με φωτεινά μπισκότα" ${state.magicItem.includes('μπισκότα') ? 'selected' : ''}>🍪 Ένα κουτί με φωτεινά μπισκότα</option>
+          </select>
+        `,
+        save: () => {
+          state.magicItem = document.getElementById("inpMagicItem").value;
+        }
+      }
+    ];
+
+    function declineGreekName(raw, gender) {
+      const clean = raw.trim() || (gender === "boy" ? "φίλος" : "φίλη");
+      const lower = clean.toLowerCase();
+
+      if (gender === "girl") {
+        return { nom: clean, acc: clean, voc: clean, artNom: "η", artAcc: "την", pron: "της", poss: "της" };
+      }
+
+      if (lower.endsWith("ος") && clean.length > 3) {
+        const stem = clean.slice(0, -2);
+        const acc = stem + "ο";
+        const voc = stem + "ο";
+        return { nom: clean, acc, voc, artNom: "ο", artAcc: "τον", pron: "του", poss: "του" };
+      }
+
+      if ((lower.endsWith("ης") || lower.endsWith("ας") || lower.endsWith("ές") || lower.endsWith("ής") || lower.endsWith("άς")) && clean.length > 2) {
+        const stem = clean.slice(0, -1);
+        return { nom: clean, acc: stem, voc: stem, artNom: "ο", artAcc: "τον", pron: "του", poss: "του" };
+      }
+
+      return { nom: clean, acc: clean, voc: clean, artNom: "ο", artAcc: "τον", pron: "του", poss: "του" };
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function openWizard() {
+      state.step = 0;
+      document.getElementById("wizardModal").classList.add("open");
+      renderStep();
+    }
+
+    function setGender(g) {
+      state.childGender = g;
+      renderStep();
+    }
+
+    function renderStep() {
+      const s = steps[state.step];
+      document.getElementById("stepBadge").textContent = `Βήμα ${state.step + 1} από ${steps.length}`;
+      document.getElementById("stepQuestion").textContent = s.question;
+      document.getElementById("stepBody").innerHTML = s.render();
+      document.getElementById("prevBtn").style.visibility = state.step === 0 ? "hidden" : "visible";
+      document.getElementById("nextBtn").textContent = state.step === steps.length - 1 ? "📖 Διάβασε το Παραμύθι!" : "Επόμενο →";
+      speakCurrentStep();
+    }
+
+    function speakCurrentStep() {
+      speakText(steps[state.step].speak);
+    }
+
+    function prevStep() {
+      if (steps[state.step].save) steps[state.step].save();
+      if (state.step > 0) {
+        state.step--;
+        renderStep();
+      }
+    }
+
+    function nextStep() {
+      if (steps[state.step].save) steps[state.step].save();
+      if (state.step < steps.length - 1) {
+        state.step++;
+        renderStep();
+      } else {
+        document.getElementById("wizardModal").classList.remove("open");
+        generateStory();
+      }
+    }
+
+    function makeIllustration(filename, alt, caption) {
+      return `
+        <figure class="story-illustration">
+          <img src="${filename}" alt="${alt}">
+          <figcaption>${caption}</figcaption>
+        </figure>
+      `;
+    }
+
+    function generateStory() {
+      const kid = declineGreekName(state.childName, state.childGender);
+      const safeNom = `<span class="highlight-name">${escapeHtml(kid.nom)}</span>`;
+      const safeVoc = `<span class="highlight-name">${escapeHtml(kid.voc)}</span>`;
+      const safeHelper = `<span class="highlight-name">${escapeHtml(state.helperName)}</span>`;
+
+      const isElf = state.helperType.includes("ξωτικό");
+      const helperPron = isElf ? "της" : "του";
+      const helperNameArt = isElf ? "η" : "ο";
+      const helperCapNameArt = isElf ? "Η" : "Ο";
+
+      const capArtNom = kid.artNom.charAt(0).toUpperCase() + kid.artNom.slice(1);
+
+      const paragraphs = [
+        `Μια παγωμένη, μαγική νύχτα λίγο πριν τα Χριστούγεννα, ${kid.artNom} ${safeNom} κοιτούσε έξω από το παράθυρο. Οι νιφάδες χιονιού έπεφταν αργά, σιγανά, και άστραφταν στο φως του φεγγαριού σαν μικρά διαμάντια. Όλο το σπίτι μύριζε κανέλα, μέλι και φρέσκο έλατο, και η γειτονιά ήταν ήσυχη και γαλήνια.`,
+
+        `Ξαφνικά, ακούστηκε ένα απαλό «τακ-τακ» στο τζάμι! ${capArtNom} ${safeNom} άνοιξε λίγο το παράθυρο και δεν πίστευε στα μάτια ${kid.poss}. Εκεί, πάνω στο χιονισμένο περβάζι, στεκόταν ${state.helperType} με το όνομα ${safeHelper}! Είχε ένα μικρό, κόκκινο κασκόλ τυλιγμένο στον λαιμό ${helperPron} και ένα φαναράκι που τρεμόσβηνε απαλά.`,
+
+        `«Καλησπέρα, ${safeVoc}!» ψιθύρισε λαχανιασμένα ${helperNameArt} ${safeHelper}. «Χρειαζόμαστε επειγόντως τη βοήθειά σου! Μια παράξενη, γκρίζα ομίχλη σκέπασε απόψε τον ουρανό και ο Άγιος Βασίλης δεν μπορεί να δει τον δρόμο για να μοιράσει τα δώρα!»`,
+
+        `«Πώς έγινε αυτό;» ρώτησε ${kid.artNom} ${safeNom} με απορία. ${helperCapNameArt} ${safeHelper} αναστέναξε. «Δεν είναι μια συνηθισμένη χιονοθύελλα. Είναι μια ομίχλη που γεννιέται όταν οι άνθρωποι βιάζονται, φωνάζουν ή ξεχνούν να ακούν ο ένας τον άλλον με καλοσύνη. Όταν λείπει ο σεβασμός και η ειρήνη, τα αστέρια κρύβονται πίσω από τα σύννεφα.»`,
+
+        `Η καρδιά ${kid.pron} γέμισε με ζεστασιά και αποφασιστικότητα. Χωρίς να χάσει λεπτό, ${kid.artNom} ${safeNom} φόρεσε το πιο ζεστό μπουφάν ${kid.poss}, τις μπότες και τα γάντια ${kid.poss}, και γλίστρησε αθόρυβα στην αυλή. Το χιόνι έτριζε γλυκά κάτω από τα βήματά τους καθώς ξεκίνησαν να ψάχνουν μια λύση.`,
+
+        `«Πού θα βρούμε φως αρκετά δυνατό για να διαλύσει μια τέτοια ομίχλη;» ρώτησε ${kid.artNom} ${safeNom}. Τότε ${helperNameArt} ${safeHelper} έδειξε με το φαναράκι ${helperPron} προς το μεγάλο έλατο στην άκρη του κήπου. «Κοίτα εκεί! Κάτι λαμπυρίζει κάτω από τα χιονισμένα κλαδιά!»`,
+
+        `${capArtNom} ${safeNom} πλησίασε προσεκτικά, έσκυψε στο χιόνι και βρήκε ${state.magicItem}! Όμως, πριν προλάβουν να το σηκώσουν, άκουσαν δυο μικρές φωνές να μαλώνουν πίσω από τον θάμνο.`,
+
+        `Ένας σκιουράκος και ένας μικρός σπουργίτης στέκονταν απέναντι ο ένας στον άλλον. «Εγώ είδα πρώτος τα κουκουνάρια!» φώναξε ο σκιουράκος. «Μα εγώ είχα φτιάξει εκεί τη φωλιά μου!» απάντησε θυμωμένα το πουλάκι. Όσο πιο δυνατά μάλωναν, τόσο πιο πυκνή γινόταν η γκρίζα ομίχλη γύρω τους.`,
+
+        `${capArtNom} ${safeNom} γονάτισε ήρεμα στο χιόνι, χαμογέλασε και τους είπε με γλυκιά φωνή: «Σταματήστε για λίγο, φίλοι μου. Όταν φωνάζουμε, δεν ακούμε ο ένας τον άλλον. Γιατί να μην ακούσουμε πρώτα πώς νιώθει ο σκιουράκος και μετά πώς νιώθει ο σπουργίτης;»`,
+
+        `Τα δύο ζωάκια σώπασαν και κοιτάχτηκαν. Ο σκιουράκος είπε σιγανά ότι φοβόταν πως δεν θα είχε αρκετή τροφή για το κρύο. Ο σπουργίτης παραδέχτηκε ότι απλώς ένιωθε μόνος του και ήθελε έναν φίλο να κάθεται κοντά του. Τότε ${helperNameArt} ${safeHelper} χαμογέλασε πλατιά: «Βλέπετε; Κανένας σας δεν ήθελε το κακό του άλλου!»`,
+
+        `«Μπορούμε να μοιραστούμε τα κουκουνάρια και να μείνουμε όλοι κάτω από το μεγάλο κλαδί που κόβει τον άνεμο», πρότεινε ${kid.artNom} ${safeNom}. «Έτσι ο καθένας θα έχει τη ζεστασιά και τον σεβασμό που αξίζει.» Ο σκιουράκος πρόσφερε ένα καρύδι στο πουλάκι και εκείνο κελάηδησε μια γλυκιά νότα. Αμέσως, ένα κομμάτι από τη γκρίζα ομίχλη διαλύθηκε στον αέρα!`,
+
+        `Και τότε έγινε το θαύμα: ${state.magicItem} που κρατούσε ${kid.artNom} ${safeNom} άρχισε να λάμπει απαλά! Όχι με κρύο φως, αλλά με μια χρυσή, ζεστή λάμψη που μύριζε βανίλια και πεύκο. ${helperCapNameArt} ${safeHelper} άνοιξε τα μάτια με θαυμασμό: «Δούλεψε, ${safeVoc}! Το φως του τρέφεται από την καλοσύνη!»`,
+
+        `Προχωρώντας πιο κάτω στο δρομάκι, βρήκαν έναν μικρό σκαντζόχοιρο που είχε γλιστρήσει στον πάγο. Όλα τα δώρα του είχαν σκορπιστεί στο χιόνι. Αντί να βιαστούν, ${kid.artNom} ${safeNom} και ${helperNameArt} ${safeHelper} έτρεξαν αμέσως να τον βοηθήσουν. Μάζεψαν ένα-ένα τα πακέτα, τον σήκωσαν προσεκτικά και του έδωσαν λίγο από το ζεστό τους κουράγιο.`,
+
+        `«Σας ευχαριστώ πολύ», είπε ο σκαντζόχοιρος με δάκρυα χαράς. «Κανείς δεν σταμάτησε απόψε να με ρωτήσει αν είμαι καλά.» Καθώς τον αποχαιρέτησαν, η λάμψη που κρατούσε ${kid.artNom} ${safeNom} έγινε ακόμη πιο δυνατή, τόσο φωτεινή που έκανε τις νιφάδες να μοιάζουν με χρυσόσκονη.`,
+
+        `«Τώρα, ${safeVoc}! Κράτα το ψηλά!» φώναξε χαρούμενα ${helperNameArt} ${safeHelper}. ${capArtNom} ${safeNom} σήκωσε ${state.magicItem} όσο πιο ψηλά μπορούσε, κάνοντας μέσα ${kid.poss} μια απλή ευχή: να έχουν όλα τα παιδιά του κόσμου αγάπη, ζεστασιά και ειρήνη. Μια τεράστια δέσμη φωτός όρμησε στον ουρανό, έσκισε την γκρίζα ομίχλη στα δύο και φώτισε ένα μονοπάτι από αστέρια!`,
+
+        `Λίγα δευτερόλεπτα αργότερα, ακούστηκαν από ψηλά χαρούμενα κουδουνάκια — τζινγκλ, τζινγκλ, τζινγκλ! Μέσα από τα σύννεφα ξεπρόβαλε το μεγάλο, κόκκινο έλκηθρο του Άγιου Βασίλη. Προσγειώθηκε απαλά στο χιόνι, ακριβώς μπροστά τους.`,
+
+        `Ο Άγιος Βασίλης κατέβηκε γελώντας και τους αγκάλιασε και τους δύο. «Χο-χο-χο! Ευχαριστώ από καρδιάς, ${safeVoc}! Και εσένα, αγαπημένο μου ${safeHelper}! Απόψε δεν φέρατε μόνο φως στον ουρανό — φέρατε ειρήνη στις καρδιές. Να θυμάστε πάντα ότι ο σεβασμός, η υπομονή και ένα καλό «σ’ ευχαριστώ» είναι τα πιο πολύτιμα δώρα που μπορεί να χαρίσει κανείς, όχι μόνο τα Χριστούγεννα, αλλά κάθε μέρα του χρόνου.»`,
+
+        `Πριν ανέβει ξανά στον ουρανό, ο Άγιος Βασίλης άφησε ένα μεγάλο, αστραφτερό κουτί με δώρα κάτω από το δέντρο. ${capArtNom} ${safeNom} κούνησε το χέρι ${kid.poss} καθώς το έλκηθρο χάθηκε ανάμεσα στα αστέρια, επέστρεψε στο ζεστό ${kid.poss} κρεβάτι και κοιμήθηκε με το πιο γλυκό, ήρεμο χαμόγελο. Καλά και ειρηνικά Χριστούγεννα, ${safeVoc}!`
+      ];
+
+      const htmlParts = [];
+      paragraphs.forEach((p, idx) => {
+        htmlParts.push(`<p>${p}</p>`);
+        if (idx === 7) {
+          htmlParts.push(makeIllustration("Christmasstoryicon3.gif", "Ο σκιουράκος και ο σπουργίτης", "Ο σκιουράκος και ο σπουργίτης μαθαίνουν να ακούν ο ένας τον άλλον"));
+        } else if (idx === 12) {
+          htmlParts.push(makeIllustration("Christmasstoryicon4.gif", "Βοήθεια στον σκαντζόχοιρο", "Βοηθώντας τον μικρό σκαντζόχοιρο στο χιόνι"));
+        } else if (idx === 15) {
+          htmlParts.push(makeIllustration("Christmasstoryicon5.gif", "Το έλκηθρο του Άγιου Βασίλη", "Το έλκηθρο του Άγιου Βασίλη φτάνει μέσα από τα αστέρια"));
+        }
+      });
+
+      document.getElementById("storyText").innerHTML = htmlParts.join("");
+      currentParagraphs = paragraphs.map(p => p.replace(/<[^>]+>/g, "").trim());
+      currentPlainText = currentParagraphs.join(" ");
+      document.getElementById("storyOutput").style.display = "block";
+      document.getElementById("storyOutput").scrollIntoView({ behavior: "smooth" });
+      stopSpeech();
+    }
+
+    function getBestGreekVoice() {
+      const voices = window.speechSynthesis.getVoices();
+      return (
+        voices.find(v => v.lang.toLowerCase().startsWith("el") && /google|natural|online/i.test(v.name)) ||
+        voices.find(v => v.lang.toLowerCase().startsWith("el")) ||
+        null
+      );
+    }
+
+    function buildSpeechQueue(paragraphs) {
+      const queue = [];
+      paragraphs.forEach((paragraph, pIdx) => {
+        const sentences = paragraph.match(/[^.!?;;]+[.!?;;»”"']*\s*/g) || [paragraph];
+        sentences.forEach((raw, sIdx) => {
+          const text = raw.trim();
+          if (!text) return;
+
+          const isQuestion = /[;;?]/.test(text);
+          const isExclamation = /!/.test(text);
+
+          const spokenText = text.replace(/[;;]/g, "?").replace(/[«»]/g, "").trim();
+
+          let rate = 0.92;
+          let pitch = 1.0;
+          let pauseAfter = 40;
+
+          if (isQuestion) {
+            rate = 0.90;
+            pitch = 1.15;
+            pauseAfter = 80;
+          } else if (isExclamation) {
+            rate = 0.94;
+            pitch = 1.12;
+            pauseAfter = 70;
+          }
+
+          if (sIdx === sentences.length - 1 && pIdx < paragraphs.length - 1) {
+            pauseAfter = 320;
+          }
+
+          queue.push({ text: spokenText, rate, pitch, pauseAfter });
+        });
+      });
+      return queue;
+    }
+
+    function readStory() {
+      if (!currentParagraphs.length || !("speechSynthesis" in window)) return;
+      stopSpeech();
+      speechQueue = buildSpeechQueue(currentParagraphs);
+      isReading = true;
+      speakNextItem();
+    }
+
+    function speakNextItem() {
+      if (!isReading || !speechQueue.length) {
+        isReading = false;
+        return;
+      }
+
+      const item = speechQueue.shift();
+      const utterance = new SpeechSynthesisUtterance(item.text);
+      utterance.lang = "el-GR";
+      utterance.rate = item.rate;
+      utterance.pitch = item.pitch;
+
+      const greekVoice = getBestGreekVoice();
+      if (greekVoice) utterance.voice = greekVoice;
+
+      utterance.onend = () => {
+        if (!isReading) return;
+        pauseTimer = setTimeout(speakNextItem, item.pauseAfter);
+      };
+
+      utterance.onerror = () => {
+        isReading = false;
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      stopSpeech();
+      speechQueue = buildSpeechQueue([text]);
+      isReading = true;
+      speakNextItem();
+    }
+
+    function stopSpeech() {
+      isReading = false;
+      speechQueue = [];
+      if (pauseTimer) {
+        clearTimeout(pauseTimer);
+        pauseTimer = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function printStory() {
+      stopSpeech();
+      window.print();
+    }
+
+    
+    (function initSnow() {
+      const container = document.getElementById('snowContainer');
+      const flakes = ['❄️', '❅', '❆', '•'];
+      for (let i = 0; i < 32; i++) {
+        const span = document.createElement('span');
+        span.className = 'snowflake';
+        span.textContent = flakes[i % flakes.length];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.fontSize = (0.75 + Math.random() * 1.1) + 'rem';
+        span.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+        span.style.animationDuration = (6 + Math.random() * 8) + 's';
+        span.style.animationDelay = (-Math.random() * 10) + 's';
+        container.appendChild(span);
+      }
+    })();
+  </script>
+</body>
+</html>
